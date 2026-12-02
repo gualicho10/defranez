@@ -219,10 +219,11 @@
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const dayKey = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-    const osName = (o) => ({ macos: 'Mac', windows: 'Windows', linux: 'Linux' }[o] || o || '—');
+    const osName = (o) => esc({ macos: 'Mac', windows: 'Windows', linux: 'Linux' }[o] || o || '—');
+    const safeUrl = (u) => /^https:\/\//.test(String(u || '')) ? esc(u) : '#';
     const regionName = (() => { try { const d = new Intl.DisplayNames(['es'], { type: 'region' }); return (c) => { try { return d.of(c); } catch { return c; } }; } catch { return (c) => c; } })();
     const flag = (c) => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map((x) => 0x1F1E6 + x.charCodeAt(0) - 65)) : '';
-    const country = (c) => c ? `${flag(c)} ${regionName(c)}` : '—';
+    const country = (c) => /^[A-Z]{2}$/.test(c || '') ? `${flag(c)} ${esc(regionName(c))}` : (c ? esc(c) : '—');
     function dur(secs) {
       const m = Math.round((secs || 0) / 60);
       if (m < 60) return `${m} min`;
@@ -542,11 +543,11 @@
 
     // ---------- Ubicación ----------
     function renderUbicacion(users, withProfile) {
-      const c = count(users.map((u) => u.country)).map(([k, n]) => [country(k), n]);
+      const c = count(users.map((u) => u.country)).map(([k, n]) => [/^[A-Z]{2}$/.test(k) ? `${flag(k)} ${regionName(k)}` : k, n]);
       document.getElementById('countries').innerHTML = c.length ? hbars(c)
         : `<div class="empty">Todavía no hay datos${app === 'stemlab' ? ' (StemLab lo empieza a mandar en su próxima versión)' : ''}</div>`;
       document.getElementById('cities').innerHTML = hbars(count(withProfile.map((u) => (u.city || '').trim())), 'var(--accent2)');
-      document.getElementById('systems').innerHTML = hbars(count(users.map((u) => `${osName(u.os)}${u.arch ? ' · ' + (u.arch === 'aarch64' ? 'Apple Silicon / ARM' : u.arch === 'x86_64' ? 'Intel / x64' : u.arch) : ''}`)), 'var(--violet)');
+      document.getElementById('systems').innerHTML = hbars(count(users.map((u) => `${({ macos: 'Mac', windows: 'Windows', linux: 'Linux' }[u.os] || u.os || '—')}${u.arch ? ' · ' + (u.arch === 'aarch64' ? 'Apple Silicon / ARM' : u.arch === 'x86_64' ? 'Intel / x64' : u.arch) : ''}`)), 'var(--violet)');
     }
 
     // ---------- Descargas (GitHub, público) ----------
@@ -592,7 +593,7 @@
         [sum('update'), 'Actualizaciones automáticas'],
         [sum('check'), 'Chequeos de versión'],
         [rows.length, 'Versiones publicadas'],
-        [rows[0].tag, 'Última versión'],
+        [esc(rows[0].tag), 'Última versión'],
       ]);
       document.getElementById('dl-os').innerHTML = hbars([['Mac (Apple Silicon)', sum('mac-arm')], ['Mac (Intel)', sum('mac-intel')], ['Windows', sum('windows')], ['Manual (PDF)', sum('manual')]], 'var(--accent2)');
       const ord = [...rows].reverse();
@@ -607,7 +608,7 @@
       });
       document.getElementById('dl-chart').innerHTML = svg + '</svg><div class="legend"><span><i style="background:#00f5a0"></i>Instaladores</span><span><i style="background:#00c8ff"></i>Actualizaciones</span></div>';
       tbl.innerHTML = `<table><tr><th>Versión</th><th>Fecha</th><th class="num">Mac AS</th><th class="num">Mac Intel</th><th class="num">Windows</th><th class="num">Actualizaciones</th><th class="num">Chequeos</th></tr>` +
-        rows.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.tag)}</a></td><td>${new Date(r.date).toLocaleDateString('es-AR')}</td>
+        rows.map((r) => `<tr><td><a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.tag)}</a></td><td>${new Date(r.date).toLocaleDateString('es-AR')}</td>
           <td class="num">${r['mac-arm']}</td><td class="num">${r['mac-intel']}</td><td class="num">${r.windows}</td><td class="num">${r.update}</td><td class="num">${r.check}</td></tr>`).join('') + '</table>';
     }
 
@@ -639,7 +640,7 @@
         [issues.reduce((a, i) => a + (i.users || 0), 0), 'Usuarios afectados'],
       ]);
       fb.innerHTML = reports.length ? `<table><tr><th>Mensaje</th><th>Quién</th><th>Cuándo</th><th>Estado</th></tr>` + reports.map((f) => `<tr>
-          <td class="wrap"><a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.message)}</a></td>
+          <td class="wrap"><a href="${safeUrl(f.link)}" target="_blank" rel="noopener">${esc(f.message)}</a></td>
           <td>${esc(f.name || '—')}</td><td>${ago(f.first)}</td>
           <td><span class="chip ${f.spam ? 'warn' : f.status === 'resolved' ? 'ok' : 'bad'}">${f.spam ? 'spam' : f.status === 'resolved' ? 'resuelto' : 'nuevo'}</span></td></tr>`).join('') + '</table>'
         : '<div class="empty">Sin reportes</div>';
@@ -647,7 +648,7 @@
         issues.sort((a, b) => new Date(b.last) - new Date(a.last)).map((i) => {
           const s = i.stats || [], m = Math.max(1, ...s);
           return `<tr><td><span class="chip ${i.level === 'fatal' ? 'bad' : i.level === 'error' ? 'warn' : ''}">${esc(cfg.where[i.project] || i.project)}</span></td>
-            <td class="wrap"><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="small">${esc(i.culprit || '')}</div></td>
+            <td class="wrap"><a href="${safeUrl(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="small">${esc(i.culprit || '')}</div></td>
             <td class="num">${i.count}</td><td class="num">${i.users ?? '—'}</td>
             <td><span class="spark">${s.map((v) => `<i style="height:${Math.max(1, (v / m) * 18)}px"></i>`).join('')}</span></td>
             <td>${ago(i.last)}</td></tr>`;
