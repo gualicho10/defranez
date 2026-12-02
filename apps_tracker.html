@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apps Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080a0c; --surface: #0e1114; --surface2: #13171c;
+      --border: rgba(255,255,255,0.06); --border2: rgba(255,255,255,0.12);
+      --accent: #00f5a0; --accent2: #00c8ff; --warn: #ffb020; --bad: #ff5a5f; --violet: #a78bfa;
+      --text: #e8eaed; --muted: #6b7280;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; overflow-x: hidden; }
+    #gate { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 10; background: var(--bg); padding: 16px; }
+    .gate-card { background: var(--surface); border: 1px solid var(--border); padding: 40px 32px; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px; }
+    .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .gate-title { font-size: 22px; font-weight: 700; color: #fff; }
+    input[type=password] { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); font-family: 'DM Mono', monospace; font-size: 14px; padding: 12px 14px; outline: none; width: 100%; }
+    input[type=password]:focus { border-color: var(--accent); }
+    button { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; background: var(--accent); color: #000; border: 0; padding: 12px 16px; cursor: pointer; white-space: nowrap; }
+    button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border2); padding: 8px 12px; }
+    .err { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--bad); min-height: 16px; }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 28px 16px 80px; display: none; flex-direction: column; gap: 22px; }
+    header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; color: #fff; line-height: 1; }
+    h2 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+    .sub { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .note { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+    /* Solapas */
+    .apps { display: flex; gap: 0; border: 1px solid var(--border2); align-self: flex-start; }
+    .apps button { background: transparent; color: var(--muted); padding: 10px 18px; font-size: 13px; letter-spacing: .06em; }
+    .apps button.on { background: var(--accent); color: #000; }
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border2); overflow-x: auto; scrollbar-width: none; }
+    .tabs button { background: transparent; color: var(--muted); padding: 12px 14px; font-size: 11.5px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tabs button.on { color: #fff; border-bottom-color: var(--accent); }
+    .tabs button .badge { display: inline-block; min-width: 18px; padding: 1px 5px; margin-left: 6px; background: var(--bad); color: #000; font-size: 10px; letter-spacing: 0; }
+    .panel { display: none; flex-direction: column; gap: 16px; }
+    .panel.on { display: flex; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); padding: 16px; min-width: 0; }
+    .kpi .v { font-size: 26px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .kpi .v.long { font-size: 17px; padding-top: 6px; }
+    .kpi .k { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 20px; min-width: 0; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+    .chart { position: relative; }
+    .chart svg { display: block; width: 100%; height: 220px; overflow: visible; }
+    .chart.short svg { height: 160px; }
+    .legend { display: flex; gap: 16px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+    .tip { position: absolute; pointer-events: none; background: var(--surface2); border: 1px solid var(--border2); padding: 8px 10px; font-family: 'DM Mono', monospace; font-size: 11px; white-space: nowrap; display: none; z-index: 20; }
+
+    .hb { display: grid; grid-template-columns: minmax(90px, 42%) 1fr 44px; gap: 8px; align-items: center; font-size: 12.5px; padding: 4px 0; }
+    .hb .l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hb .bar { height: 8px; background: var(--surface2); position: relative; }
+    .hb .bar span { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+    .hb .n { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+    .empty { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; border-bottom: 1px solid var(--border2); white-space: nowrap; }
+    th[data-k] { cursor: pointer; user-select: none; }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; vertical-align: top; }
+    td.num, th.num { font-family: 'DM Mono', monospace; text-align: right; font-variant-numeric: tabular-nums; }
+    td.wrap { white-space: normal; min-width: 260px; max-width: 520px; }
+    td .small { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+    .chip { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10.5px; padding: 2px 6px; border: 1px solid var(--border2); color: var(--muted); }
+    .chip.ok { color: var(--accent); border-color: rgba(0,245,160,.35); }
+    .chip.warn { color: var(--warn); border-color: rgba(255,176,32,.35); }
+    .chip.bad { color: var(--bad); border-color: rgba(255,90,95,.35); }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .spark { display: inline-flex; gap: 1px; align-items: flex-end; height: 18px; }
+    .spark i { width: 3px; background: var(--bad); display: block; }
+
+    .tree ul { list-style: none; padding-left: 18px; border-left: 1px solid var(--border2); margin-left: 6px; }
+    .tree > ul { padding-left: 0; border: 0; margin: 0; }
+    .tree li { padding: 4px 0; font-size: 13px; }
+    .tree li .small { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <div id="gate">
+    <form class="gate-card" onsubmit="event.preventDefault(); login();">
+      <div class="eyebrow">Apps para amigos</div>
+      <div class="gate-title">Tracker de StemLab y JazzChart</div>
+      <input type="password" id="pass" placeholder="Contraseña" autocomplete="current-password" />
+      <button type="submit">Entrar</button>
+      <div class="err" id="gate-err"></div>
+    </form>
+  </div>
+
+  <main id="app">
+    <header>
+      <div>
+        <div class="eyebrow">Apps para amigos</div>
+        <h1 id="title">Tracker</h1>
+        <div class="sub" id="updated"></div>
+      </div>
+      <div style="display:flex; gap:8px">
+        <button class="ghost" onclick="load()">Actualizar</button>
+        <button class="ghost" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <nav class="apps" id="apps">
+      <button data-app="stemlab">StemLab</button>
+      <button data-app="jazzchart">JazzChart</button>
+    </nav>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="resumen">Resumen</button>
+      <button data-tab="uso">Uso</button>
+      <button data-tab="usuarios">Usuarios</button>
+      <button data-tab="ubicacion">Ubicación</button>
+      <button data-tab="descargas">Descargas</button>
+      <button data-tab="bugs">Errores y reportes</button>
+    </nav>
+
+    <section class="panel" id="p-resumen">
+      <div class="kpis" id="kpis"></div>
+      <div class="card"><h2>Actividad por día</h2><div class="chart" id="daily"></div></div>
+      <div class="grid2">
+        <div class="card"><h2>Versiones en uso</h2><div id="versions"></div></div>
+        <div class="card"><h2>Últimos movimientos</h2><div id="recent"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-uso">
+      <div class="kpis" id="kpis-uso"></div>
+      <div class="card"><h2>Tiempo de uso por día</h2><div class="chart" id="time"></div><div class="note" id="time-note"></div></div>
+      <div class="grid2">
+        <div class="card"><h2>Qué hacen con la app</h2><div id="features"></div></div>
+        <div class="card"><h2>A qué hora la abren</h2><div class="chart short" id="hours"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Cuántos días la usaron</h2><div id="retention"></div><div class="note">Días distintos con uso, por usuario.</div></div>
+        <div class="card"><h2>Quiénes la usan más</h2><div id="top"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-usuarios">
+      <div class="grid3" id="breakdowns"></div>
+      <div class="card"><h2>Cómo se distribuye</h2><div class="tree" id="tree"></div></div>
+      <div class="card"><h2>Usuarios</h2><div class="table-wrap"><table id="users"></table></div></div>
+    </section>
+
+    <section class="panel" id="p-ubicacion">
+      <div class="grid3">
+        <div class="card"><h2>Países</h2><div id="countries"></div><div class="note">Aproximado, por la conexión.</div></div>
+        <div class="card"><h2>Ciudades (formulario)</h2><div id="cities"></div></div>
+        <div class="card"><h2>Compus</h2><div id="systems"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-descargas">
+      <div class="kpis" id="kpis-dl"></div>
+      <div class="grid2">
+        <div class="card"><h2>Instaladores por versión</h2><div class="chart short" id="dl-chart"></div></div>
+        <div class="card"><h2>Por sistema</h2><div id="dl-os"></div></div>
+      </div>
+      <div class="card"><h2>Versiones publicadas</h2><div class="table-wrap" id="dl-table"></div>
+        <div class="note">Instaladores = descargas del .dmg / .exe. Actualizaciones = paquetes que bajan las apps instaladas solas. Chequeos = veces que una app preguntó si había versión nueva.</div></div>
+    </section>
+
+    <section class="panel" id="p-bugs">
+      <div class="kpis" id="kpis-bugs"></div>
+      <div class="card"><h2>Reportes de "Reportar un problema" (90 días)</h2><div class="table-wrap" id="feedback"><div class="empty">Cargando…</div></div></div>
+      <div class="card"><h2>Errores automáticos (14 días, sin resolver)</h2><div class="table-wrap" id="errors"><div class="empty">Cargando…</div></div></div>
+    </section>
+  </main>
+
+  <div class="tip" id="tip"></div>
+
+  <script>
+    const SB_URL = 'https://aqtfbzrdwbdymaoskxpt.supabase.co';
+    const SB_KEY = 'sb_publishable_W_2Wr2J6UT1iJ8Nx6YxGMA_PLyb8Xi6';
+    const H = { 'Content-Type': 'application/json', 'apikey': SB_KEY };
+    const DAY = 864e5;
+
+    // Qué cuenta cada app (los nombres de los eventos que mandan)
+    const APPS = {
+      stemlab: {
+        name: 'StemLab', repo: 'gualicho10/stemlab-descargas', main: 'separate', mainLabel: 'Separaciones',
+        where: { 'stemlab-app': 'App', 'stemlab-interfaz': 'Pantalla', 'stemlab-motor': 'Motor' },
+        events: { separate: 'Separa temas', youtube: 'Baja de YouTube', import: 'Importa audio', export: 'Exporta', project: 'Abre proyectos' },
+        cols: ['separate', 'youtube', 'export'],
+      },
+      jazzchart: {
+        name: 'JazzChart', repo: 'gualicho10/jazzchart-descargas', main: 'play', mainLabel: 'Temas tocados',
+        where: { 'jazzchart-app': 'App', 'jazzchart-interfaz': 'Pantalla' },
+        events: { play: 'Toca temas', edit: 'Edita temas', new: 'Crea temas', import: 'Importa temas', export: 'Exporta', print: 'Imprime', tuner: 'Usa el afinador', pack: 'Baja el pack' },
+        cols: ['play', 'edit', 'export'],
+      },
+    };
+
+    let pass = '';
+    let app = 'stemlab', tab = 'resumen';
+    let DATA = null, SENTRY = null, RELEASES = null;
+    let sortKey = 'last_seen', sortDir = -1;
+    try {
+      pass = sessionStorage.getItem('_apps_pass') || '';
+      const s = new URLSearchParams(location.hash.slice(1));
+      if (APPS[s.get('app')]) app = s.get('app');
+      if (s.get('tab')) tab = s.get('tab');
+    } catch (e) {}
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const dayKey = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+    const osName = (o) => ({ macos: 'Mac', windows: 'Windows', linux: 'Linux' }[o] || o || '—');
+    const regionName = (() => { try { const d = new Intl.DisplayNames(['es'], { type: 'region' }); return (c) => { try { return d.of(c); } catch { return c; } }; } catch { return (c) => c; } })();
+    const flag = (c) => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map((x) => 0x1F1E6 + x.charCodeAt(0) - 65)) : '';
+    const country = (c) => c ? `${flag(c)} ${regionName(c)}` : '—';
+    function dur(secs) {
+      const m = Math.round((secs || 0) / 60);
+      if (m < 60) return `${m} min`;
+      const h = Math.floor(m / 60), r = m % 60;
+      return r ? `${h} h ${r} min` : `${h} h`;
+    }
+    function ago(t) {
+      if (!t) return '—';
+      const s = (Date.now() - new Date(t)) / 1000;
+      if (s < 3600) return `hace ${Math.max(1, Math.round(s / 60))} min`;
+      if (s < 86400) return `hace ${Math.round(s / 3600)} h`;
+      return `hace ${Math.round(s / 86400)} d`;
+    }
+    const count = (vals) => {
+      const m = {};
+      for (const v of vals) if (v) m[v] = (m[v] || 0) + 1;
+      return Object.entries(m).sort((a, b) => b[1] - a[1]);
+    };
+    function hbars(entries, color, fmt) {
+      entries = entries.filter((e) => e[1] > 0);
+      if (!entries.length) return '<div class="empty">Todavía no hay datos</div>';
+      const max = Math.max(...entries.map((e) => e[1]));
+      return entries.slice(0, 14).map(([l, n]) =>
+        `<div class="hb"><div class="l" title="${esc(l)}">${esc(l)}</div><div class="bar"><span style="width:${(n / max) * 100}%;${color ? 'background:' + color : ''}"></span></div><div class="n">${fmt ? fmt(n) : n}</div></div>`).join('');
+    }
+    const kpis = (list) => list.map(([v, k]) => `<div class="kpi"><div class="v${String(v).length > 5 ? ' long' : ''}">${v}</div><div class="k">${k}</div></div>`).join('');
+
+    // ---------- entrada ----------
+    async function login() {
+      pass = document.getElementById('pass').value;
+      if (await load()) { try { sessionStorage.setItem('_apps_pass', pass); } catch (e) {} }
+    }
+    function logout() {
+      try { sessionStorage.removeItem('_apps_pass'); } catch (e) {}
+      location.reload();
+    }
+    function showApp() {
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+    }
+
+    async function load() {
+      const err = document.getElementById('gate-err');
+      err.textContent = '';
+      try {
+        const r = await fetch(SB_URL + '/rest/v1/rpc/tracker_app_dashboard', { method: 'POST', headers: H, body: JSON.stringify({ pass, app }) });
+        if (!r.ok) {
+          const t = await r.text();
+          throw new Error(/unauthorized/.test(t) ? 'Contraseña incorrecta' : 'No se pudo cargar (' + r.status + ')');
+        }
+        DATA = await r.json();
+      } catch (e) {
+        err.textContent = e.message;
+        document.getElementById('gate').style.display = 'flex';
+        document.getElementById('app').style.display = 'none';
+        return false;
+      }
+      showApp();
+      SENTRY = null; RELEASES = null;
+      render();
+      loadSentry(app);
+      loadReleases(app);
+      return true;
+    }
+
+    function setApp(a) {
+      if (a === app) return;
+      app = a; sortKey = 'last_seen'; sortDir = -1;
+      syncHash(); load();
+    }
+    function setTab(t) { tab = t; syncHash(); paintTabs(); }
+    function syncHash() { try { history.replaceState(null, '', `#app=${app}&tab=${tab}`); } catch (e) {} }
+    function paintTabs() {
+      document.querySelectorAll('#apps button').forEach((b) => b.classList.toggle('on', b.dataset.app === app));
+      document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + tab));
+    }
+    document.querySelectorAll('#apps button').forEach((b) => b.onclick = () => setApp(b.dataset.app));
+    document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => setTab(b.dataset.tab));
+
+    // ---------- datos derivados ----------
+    function model() {
+      const cfg = APPS[app];
+      const ev = {};
+      for (const p of DATA.per_user) (ev[p.install_id] ||= {})[p.kind] = p.n;
+      const tu = {};
+      for (const t of DATA.time_user || []) tu[t.install_id] = t;
+      const users = DATA.installs.map((u) => ({ ...u, ev: ev[u.install_id] || {}, secs: tu[u.install_id]?.secs || 0, days: tu[u.install_id]?.days || 0 }));
+      return { cfg, users, withProfile: users.filter((u) => u.name) };
+    }
+
+    function render() {
+      const { cfg, users, withProfile } = model();
+      document.getElementById('title').textContent = cfg.name;
+      document.getElementById('updated').textContent = 'Actualizado ' + new Date().toLocaleString('es-AR');
+      paintTabs();
+      renderResumen(cfg, users, withProfile);
+      renderUso(cfg, users);
+      renderUsuarios(cfg, users, withProfile);
+      renderUbicacion(users, withProfile);
+      renderDescargas();
+      renderBugs();
+    }
+
+    // ---------- Resumen ----------
+    function renderResumen(cfg, users, withProfile) {
+      const now = Date.now();
+      const active = (d) => users.filter((u) => now - new Date(u.last_seen) < d * DAY).length;
+      const total = (k) => DATA.events.filter((e) => e.kind === k).reduce((a, e) => a + e.n, 0);
+      const fresh = withProfile.filter((u) => now - new Date(u.created_at) < 30 * DAY).length;
+      const secs = (DATA.time || []).reduce((a, t) => a + t.secs, 0);
+      document.getElementById('kpis').innerHTML = kpis([
+        [withProfile.length, 'Usuarios'],
+        [active(7), 'Activos 7 días'],
+        [active(30), 'Activos 30 días'],
+        [fresh, 'Nuevos 30 días'],
+        [total(cfg.main), cfg.mainLabel],
+        [secs ? dur(secs) : '—', 'Tiempo de uso total'],
+        [users.length - withProfile.length, 'Sin formulario'],
+      ]);
+      renderDaily(cfg, users);
+      const vers = count(users.map((u) => u.version)).sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric: true }));
+      document.getElementById('versions').innerHTML = hbars(vers, 'var(--accent2)');
+      const moves = [
+        ...withProfile.map((u) => ({ t: u.created_at, txt: `<b>${esc(u.name)}</b> se sumó${u.referred_by ? ` · la pasó ${esc(u.referred_by)}` : ''}` })),
+        ...users.map((u) => ({ t: u.last_seen, txt: `${esc(u.name || 'Sin formulario')} la usó` })),
+      ].sort((a, b) => new Date(b.t) - new Date(a.t)).slice(0, 10);
+      document.getElementById('recent').innerHTML = moves.length
+        ? '<table>' + moves.map((m) => `<tr><td>${m.txt}</td><td class="num"><span class="small">${ago(m.t)}</span></td></tr>`).join('') + '</table>'
+        : '<div class="empty">Todavía no hay datos</div>';
+    }
+
+    // Gráfico de barras por día con tooltip. series: [{vals, color, label}]; dots: instalaciones nuevas
+    function dayChart(el, keys, series, dots, tipFmt) {
+      const W = 1000, Hh = 200, pad = 34, n = keys.length;
+      const max = Math.max(4, ...keys.map((k) => Math.max(...series.map((s) => s.vals[k] || 0))));
+      const bw = (W - pad) / n, sw = (bw * .9) / series.length;
+      const y = (v) => Hh - (v / max) * (Hh - 16);
+      let svg = `<svg viewBox="0 0 ${W} ${Hh + 20}" preserveAspectRatio="none">`;
+      for (const t of [0, .5, 1]) {
+        const v = max * t;
+        svg += `<line x1="${pad}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.06)"/><text x="0" y="${y(v) + 4}" fill="#6b7280" font-size="11" font-family="DM Mono">${series[0].axis ? series[0].axis(v) : Math.round(v)}</text>`;
+      }
+      keys.forEach((k, i) => {
+        const x = pad + i * bw;
+        series.forEach((s, j) => {
+          const v = s.vals[k] || 0;
+          svg += `<rect x="${x + 1 + j * sw}" y="${y(v)}" width="${Math.max(1, sw - 1)}" height="${Hh - y(v)}" fill="${s.color}"/>`;
+        });
+        if (dots && dots[k]) svg += `<circle cx="${x + bw / 2}" cy="${Hh + 10}" r="4" fill="#ffb020"/>`;
+        if (i % Math.ceil(n / 6) === 0) svg += `<text x="${x}" y="${Hh + 20}" fill="#6b7280" font-size="10" font-family="DM Mono">${k.slice(5)}</text>`;
+        svg += `<rect class="hit" data-i="${i}" x="${x}" y="0" width="${bw}" height="${Hh + 20}" fill="transparent"/>`;
+      });
+      svg += '</svg>';
+      const leg = series.map((s) => `<span><i style="background:${s.color}"></i>${s.label}</span>`).join('') + (dots ? '<span><i style="background:#ffb020;border-radius:50%"></i>Instalaciones nuevas</span>' : '');
+      el.innerHTML = svg + `<div class="legend">${leg}</div>`;
+      const tip = document.getElementById('tip');
+      el.querySelectorAll('.hit').forEach((r) => {
+        r.addEventListener('mousemove', (ev) => {
+          tip.innerHTML = tipFmt(keys[+r.dataset.i]);
+          tip.style.display = 'block';
+          tip.style.left = Math.min(ev.pageX + 12, window.innerWidth - 220) + 'px';
+          tip.style.top = ev.pageY + 12 + 'px';
+        });
+        r.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+      });
+    }
+    const lastDays = (days) => {
+      const end = new Date(dayKey(Date.now())).getTime();
+      return Array.from({ length: days }, (_, i) => new Date(end - (days - 1 - i) * DAY).toISOString().slice(0, 10));
+    };
+
+    function renderDaily(cfg, users) {
+      const keys = lastDays(60);
+      const act = {}, main = {}, news = {};
+      for (const e of DATA.events) {
+        if (e.kind === 'open') act[e.day] = e.users;
+        if (e.kind === cfg.main) main[e.day] = e.n;
+      }
+      for (const u of users) { const k = dayKey(u.created_at); news[k] = (news[k] || 0) + 1; }
+      dayChart(document.getElementById('daily'), keys,
+        [{ vals: act, color: '#00f5a0', label: 'Usuarios activos' }, { vals: main, color: '#00c8ff', label: cfg.mainLabel }], news,
+        (k) => `${k}<br>${act[k] || 0} activos · ${main[k] || 0} ${cfg.mainLabel.toLowerCase()}${news[k] ? `<br>${news[k]} nuevas` : ''}`);
+    }
+
+    // ---------- Uso ----------
+    function renderUso(cfg, users) {
+      const time = DATA.time || [];
+      const byDay = Object.fromEntries(time.map((t) => [t.day, t]));
+      const keys = lastDays(60);
+      const mins = {}, avg = {};
+      for (const k of keys) if (byDay[k]) { mins[k] = byDay[k].secs / 60; avg[k] = byDay[k].secs / 60 / byDay[k].users; }
+      const totalSecs = time.reduce((a, t) => a + t.secs, 0);
+      const userDays = time.reduce((a, t) => a + t.users, 0);
+      const last7 = time.filter((t) => Date.now() - new Date(t.day) < 7 * DAY).reduce((a, t) => a + t.secs, 0);
+      const opens = DATA.events.filter((e) => e.kind === 'open');
+      const dau = (() => { const r = opens.filter((e) => Date.now() - new Date(e.day) < 30 * DAY); return r.length ? r.reduce((a, e) => a + e.users, 0) / 30 : 0; })();
+      const mau = users.filter((u) => Date.now() - new Date(u.last_seen) < 30 * DAY).length;
+      document.getElementById('kpis-uso').innerHTML = kpis([
+        [totalSecs ? dur(totalSecs) : '—', 'Tiempo total'],
+        [last7 ? dur(last7) : '—', 'Últimos 7 días'],
+        [userDays ? dur(totalSecs / userDays) : '—', 'Promedio por día de uso'],
+        [mau ? Math.round((dau / mau) * 100) + '%' : '—', 'Vuelven a diario (DAU/MAU)'],
+        [users.filter((u) => (u.opens || 0) > 1).length, 'La abrieron más de 1 vez'],
+      ]);
+      if (!time.length) {
+        document.getElementById('time').innerHTML = '<div class="empty">Todavía no hay datos de tiempo.</div>';
+        document.getElementById('time-note').textContent = app === 'stemlab'
+          ? 'StemLab empieza a mandar el tiempo de uso desde su próxima versión.' : 'La app manda el tiempo de uso activo cada 5 minutos.';
+      } else {
+        dayChart(document.getElementById('time'), keys,
+          [{ vals: mins, color: '#a78bfa', label: 'Minutos totales', axis: (v) => Math.round(v) + 'm' }, { vals: avg, color: '#00c8ff', label: 'Minutos por usuario' }], null,
+          (k) => byDay[k] ? `${k}<br>${dur(byDay[k].secs)} en total · ${byDay[k].users} usuarios<br>${dur(byDay[k].secs / byDay[k].users)} por usuario` : `${k}<br>sin uso`);
+        document.getElementById('time-note').textContent = 'Se cuenta solo el tiempo con la ventana al frente y alguien usándola, o con la música sonando.';
+      }
+      const tot = (k) => DATA.events.filter((e) => e.kind === k).reduce((a, e) => a + e.n, 0);
+      document.getElementById('features').innerHTML = hbars(Object.entries(cfg.events).map(([k, l]) => [l, tot(k)]).sort((a, b) => b[1] - a[1]));
+      // aperturas por hora (hora argentina)
+      const hours = Object.fromEntries((DATA.hours || []).map((h) => [h.h, h.n]));
+      const hk = Array.from({ length: 24 }, (_, i) => i);
+      const hmax = Math.max(1, ...hk.map((h) => hours[h] || 0));
+      let svg = '<svg viewBox="0 0 1000 170" preserveAspectRatio="none">';
+      hk.forEach((h) => {
+        const v = hours[h] || 0, x = h * (1000 / 24), hgt = (v / hmax) * 140;
+        svg += `<rect x="${x + 3}" y="${150 - hgt}" width="${1000 / 24 - 6}" height="${hgt}" fill="#00f5a0"><title>${h} h: ${v} aperturas</title></rect>`;
+        if (h % 3 === 0) svg += `<text x="${x + 4}" y="166" fill="#6b7280" font-size="11" font-family="DM Mono">${h}h</text>`;
+      });
+      document.getElementById('hours').innerHTML = (DATA.hours || []).length ? svg + '</svg>' : '<div class="empty">Todavía no hay datos</div>';
+      // retención: días distintos de uso
+      const buckets = [['1 día', 0], ['2–3 días', 0], ['4–7 días', 0], ['8–15 días', 0], ['Más de 15', 0]];
+      for (const u of users) {
+        const d = u.days || (u.opens ? 1 : 0);
+        if (!d) continue;
+        buckets[d === 1 ? 0 : d <= 3 ? 1 : d <= 7 ? 2 : d <= 15 ? 3 : 4][1]++;
+      }
+      document.getElementById('retention').innerHTML = hbars(buckets, 'var(--violet)');
+      const top = users.filter((u) => u.secs).sort((a, b) => b.secs - a.secs).map((u) => [u.name || 'Sin formulario', u.secs]);
+      document.getElementById('top').innerHTML = top.length ? hbars(top, 'var(--violet)', dur)
+        : hbars(users.filter((u) => u.opens).sort((a, b) => b.opens - a.opens).map((u) => [u.name || 'Sin formulario', u.opens]), 'var(--violet)', (n) => n + ' ab.');
+    }
+
+    // ---------- Usuarios ----------
+    function renderUsuarios(cfg, users, withProfile) {
+      const box = (title, entries, color) => `<div class="card"><h2>${title}</h2>${hbars(entries, color)}</div>`;
+      document.getElementById('breakdowns').innerHTML = [
+        box('Qué tocan', count(withProfile.flatMap((u) => u.instruments || []))),
+        box('Instrumento principal', count(withProfile.map((u) => u.main_instrument))),
+        box('Nivel', ['Empezando', 'Intermedio', 'Avanzado', 'Profesional'].map((l) => [l, withProfile.filter((u) => u.level === l).length])),
+        box('Para qué la usan', count(withProfile.flatMap((u) => u.uses || []))),
+        box('Edad', ['Menos de 18', '18–30', '31–45', '46–60', 'Más de 60'].map((l) => [l, withProfile.filter((u) => u.age_range === l).length])),
+        box('Tocan en banda', [['Sí', withProfile.filter((u) => u.band).length], ['No dijo', withProfile.filter((u) => !u.band).length]], 'var(--accent2)'),
+      ].join('');
+      renderTree(cfg, withProfile);
+      renderUsers(cfg, users);
+    }
+
+    function renderTree(cfg, users) {
+      const el = document.getElementById('tree');
+      if (!users.length) { el.innerHTML = '<div class="empty">Todavía no hay datos</div>'; return; }
+      const norm = (s) => String(s || '').trim().toLowerCase();
+      const names = new Set(users.map((u) => norm(u.name)));
+      const kids = {};
+      for (const u of users) (kids[norm(u.referred_by)] ||= []).push(u);
+      const roots = [...new Set(users.map((u) => norm(u.referred_by)).filter((r) => !names.has(r)))];
+      const seen = new Set();
+      const branch = (key) => {
+        const list = (kids[key] || []).filter((u) => !seen.has(u.install_id));
+        if (!list.length) return '';
+        list.forEach((u) => seen.add(u.install_id));
+        return '<ul>' + list.map((u) =>
+          `<li>${esc(u.name)}<span class="small">${esc(u.main_instrument || '')}${u.city ? ' · ' + esc(u.city) : ''}</span>${branch(norm(u.name))}</li>`).join('') + '</ul>';
+      };
+      el.innerHTML = '<ul>' + roots.map((r) => {
+        const label = users.find((u) => norm(u.referred_by) === r)?.referred_by || r || 'Sin dato';
+        return `<li><b>${esc(label)}</b><span class="small">pasó ${cfg.name}</span>${branch(r)}</li>`;
+      }).join('') + '</ul>';
+    }
+
+    function renderUsers(cfg, users) {
+      const cols = [
+        ['name', 'Nombre'], ['main_instrument', 'Instrumento'], ['level', 'Nivel'], ['country', 'País'], ['city', 'Ciudad'], ['os', 'Sistema'],
+        ['version', 'Versión'], ['opens', 'Aperturas'], ['secs', 'Tiempo'],
+        ...cfg.cols.map((k) => [k, cfg.events[k]]),
+        ['last_seen', 'Última vez'], ['referred_by', 'Se la pasó'], ['contact', 'Contacto'], ['band', 'Banda'],
+      ];
+      const val = (u, k) => cfg.cols.includes(k) ? (u.ev[k] || 0) : u[k];
+      const rows = [...users].sort((a, b) => {
+        const x = val(a, sortKey), y = val(b, sortKey);
+        return (x ?? '') > (y ?? '') ? sortDir : (x ?? '') < (y ?? '') ? -sortDir : 0;
+      });
+      const latest = users.map((u) => u.version).filter(Boolean).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
+      const t = document.getElementById('users');
+      if (!users.length) { t.innerHTML = '<tr><td class="empty">Todavía no hay usuarios</td></tr>'; return; }
+      t.innerHTML = `<tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${['opens', 'secs', ...cfg.cols].includes(k) ? 'num' : ''}">${esc(l)}${sortKey === k ? (sortDir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr>` + rows.map((u) => `<tr>
+        <td>${u.name ? esc(u.name) : '<span class="chip warn">sin formulario</span>'}${u.age_range ? `<div class="small">${esc(u.age_range)}</div>` : ''}</td>
+        <td>${esc(u.main_instrument || '—')}${(u.instruments || []).length > 1 ? `<div class="small">${esc(u.instruments.filter((x) => x !== u.main_instrument).join(', '))}</div>` : ''}</td>
+        <td>${esc(u.level || '—')}</td>
+        <td>${country(u.country)}</td>
+        <td>${esc(u.city || '—')}</td>
+        <td>${osName(u.os)}${u.arch ? `<div class="small">${esc(u.arch)}</div>` : ''}</td>
+        <td><span class="chip ${u.version === latest ? 'ok' : ''}">${esc(u.version || '—')}</span></td>
+        <td class="num">${esc(u.opens)}</td>
+        <td class="num">${u.secs ? dur(u.secs) : '—'}</td>
+        ${cfg.cols.map((k) => `<td class="num">${u.ev[k] || 0}</td>`).join('')}
+        <td>${ago(u.last_seen)}<div class="small">desde ${new Date(u.created_at).toLocaleDateString('es-AR')}</div></td>
+        <td>${esc(u.referred_by || '—')}</td>
+        <td>${esc(u.contact || '—')}</td>
+        <td>${esc(u.band || '—')}</td>
+      </tr>`).join('');
+      t.querySelectorAll('th[data-k]').forEach((th) => th.onclick = () => {
+        const k = th.dataset.k;
+        sortDir = sortKey === k ? -sortDir : -1;
+        sortKey = k;
+        renderUsers(cfg, users);
+      });
+    }
+
+    // ---------- Ubicación ----------
+    function renderUbicacion(users, withProfile) {
+      const c = count(users.map((u) => u.country)).map(([k, n]) => [country(k), n]);
+      document.getElementById('countries').innerHTML = c.length ? hbars(c)
+        : `<div class="empty">Todavía no hay datos${app === 'stemlab' ? ' (StemLab lo empieza a mandar en su próxima versión)' : ''}</div>`;
+      document.getElementById('cities').innerHTML = hbars(count(withProfile.map((u) => (u.city || '').trim())), 'var(--accent2)');
+      document.getElementById('systems').innerHTML = hbars(count(users.map((u) => `${osName(u.os)}${u.arch ? ' · ' + (u.arch === 'aarch64' ? 'Apple Silicon / ARM' : u.arch === 'x86_64' ? 'Intel / x64' : u.arch) : ''}`)), 'var(--violet)');
+    }
+
+    // ---------- Descargas (GitHub, público) ----------
+    async function loadReleases(forApp) {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${APPS[forApp].repo}/releases?per_page=100`);
+        const list = r.status === 404 ? [] : await r.json();
+        if (!Array.isArray(list)) throw new Error(list.message || 'GitHub');
+        if (forApp === app) { RELEASES = list; renderDescargas(); }
+      } catch (e) {
+        if (forApp === app) { RELEASES = { error: e.message }; renderDescargas(); }
+      }
+    }
+    function kindOf(name) {
+      const n = name.toLowerCase();
+      if (n === 'latest.json') return 'check';
+      if (n.endsWith('.sig')) return null;
+      if (/\.(tar\.gz|zip)$/.test(n) || n.endsWith('.nsis.zip')) return 'update';
+      if (n.endsWith('.dmg')) return /intel|x64|x86/.test(n) ? 'mac-intel' : 'mac-arm';
+      if (/\.(exe|msi)$/.test(n)) return 'windows';
+      if (n.endsWith('.pdf')) return 'manual';
+      return null;
+    }
+    function renderDescargas() {
+      const tbl = document.getElementById('dl-table');
+      if (!RELEASES) { tbl.innerHTML = '<div class="empty">Cargando…</div>'; return; }
+      if (RELEASES.error) { tbl.innerHTML = `<div class="empty">No se pudo leer GitHub: ${esc(RELEASES.error)}</div>`; return; }
+      if (!RELEASES.length) {
+        document.getElementById('kpis-dl').innerHTML = kpis([['0', 'Instaladores bajados']]);
+        tbl.innerHTML = '<div class="empty">Todavía no hay versiones publicadas.</div>';
+        document.getElementById('dl-chart').innerHTML = '<div class="empty">—</div>';
+        document.getElementById('dl-os').innerHTML = '<div class="empty">—</div>';
+        return;
+      }
+      const rows = RELEASES.map((r) => {
+        const c = { 'mac-arm': 0, 'mac-intel': 0, windows: 0, update: 0, check: 0, manual: 0 };
+        for (const a of r.assets) { const k = kindOf(a.name); if (k) c[k] += a.download_count; }
+        return { tag: r.tag_name, date: r.published_at, url: r.html_url, ...c, inst: c['mac-arm'] + c['mac-intel'] + c.windows };
+      });
+      const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
+      document.getElementById('kpis-dl').innerHTML = kpis([
+        [sum('inst'), 'Instaladores bajados'],
+        [sum('update'), 'Actualizaciones automáticas'],
+        [sum('check'), 'Chequeos de versión'],
+        [rows.length, 'Versiones publicadas'],
+        [rows[0].tag, 'Última versión'],
+      ]);
+      document.getElementById('dl-os').innerHTML = hbars([['Mac (Apple Silicon)', sum('mac-arm')], ['Mac (Intel)', sum('mac-intel')], ['Windows', sum('windows')], ['Manual (PDF)', sum('manual')]], 'var(--accent2)');
+      const ord = [...rows].reverse();
+      const max = Math.max(1, ...ord.map((r) => r.inst + r.update));
+      const bw = 1000 / ord.length;
+      let svg = '<svg viewBox="0 0 1000 170" preserveAspectRatio="none">';
+      ord.forEach((r, i) => {
+        const x = i * bw, h1 = (r.inst / max) * 140, h2 = (r.update / max) * 140;
+        svg += `<rect x="${x + bw * .15}" y="${150 - h1}" width="${bw * .32}" height="${h1}" fill="#00f5a0"><title>${esc(r.tag)}: ${r.inst} instaladores</title></rect>`;
+        svg += `<rect x="${x + bw * .5}" y="${150 - h2}" width="${bw * .32}" height="${h2}" fill="#00c8ff"><title>${esc(r.tag)}: ${r.update} actualizaciones</title></rect>`;
+        svg += `<text x="${x + bw * .15}" y="166" fill="#6b7280" font-size="11" font-family="DM Mono">${esc(r.tag)}</text>`;
+      });
+      document.getElementById('dl-chart').innerHTML = svg + '</svg><div class="legend"><span><i style="background:#00f5a0"></i>Instaladores</span><span><i style="background:#00c8ff"></i>Actualizaciones</span></div>';
+      tbl.innerHTML = `<table><tr><th>Versión</th><th>Fecha</th><th class="num">Mac AS</th><th class="num">Mac Intel</th><th class="num">Windows</th><th class="num">Actualizaciones</th><th class="num">Chequeos</th></tr>` +
+        rows.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.tag)}</a></td><td>${new Date(r.date).toLocaleDateString('es-AR')}</td>
+          <td class="num">${r['mac-arm']}</td><td class="num">${r['mac-intel']}</td><td class="num">${r.windows}</td><td class="num">${r.update}</td><td class="num">${r.check}</td></tr>`).join('') + '</table>';
+    }
+
+    // ---------- Errores y reportes (Sentry vía función propia) ----------
+    async function loadSentry(forApp) {
+      try {
+        const r = await fetch(SB_URL + '/functions/v1/tracker-sentry', { method: 'POST', headers: H, body: JSON.stringify({ pass, app: forApp }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || r.status);
+        if (forApp === app) { SENTRY = j; renderBugs(); }
+      } catch (e) {
+        if (forApp === app) { SENTRY = { error: e.message }; renderBugs(); }
+      }
+    }
+    function renderBugs() {
+      const cfg = APPS[app];
+      const fb = document.getElementById('feedback'), er = document.getElementById('errors');
+      const badge = document.querySelector('#tabs button[data-tab=bugs]');
+      if (!SENTRY) { fb.innerHTML = er.innerHTML = '<div class="empty">Cargando…</div>'; badge.innerHTML = 'Errores y reportes'; return; }
+      if (SENTRY.error) { fb.innerHTML = er.innerHTML = `<div class="empty">No se pudo leer Sentry: ${esc(SENTRY.error)}</div>`; return; }
+      const reports = SENTRY.feedback || [], issues = SENTRY.issues || [];
+      const open = reports.filter((f) => !f.spam && f.status !== 'resolved');
+      badge.innerHTML = `Errores y reportes${open.length + issues.length ? `<span class="badge">${open.length + issues.length}</span>` : ''}`;
+      document.getElementById('kpis-bugs').innerHTML = kpis([
+        [open.length, 'Reportes sin resolver'],
+        [reports.filter((f) => f.spam).length, 'Marcados como spam'],
+        [issues.length, 'Errores abiertos'],
+        [issues.reduce((a, i) => a + (i.count || 0), 0), 'Veces que fallaron'],
+        [issues.reduce((a, i) => a + (i.users || 0), 0), 'Usuarios afectados'],
+      ]);
+      fb.innerHTML = reports.length ? `<table><tr><th>Mensaje</th><th>Quién</th><th>Cuándo</th><th>Estado</th></tr>` + reports.map((f) => `<tr>
+          <td class="wrap"><a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.message)}</a></td>
+          <td>${esc(f.name || '—')}</td><td>${ago(f.first)}</td>
+          <td><span class="chip ${f.spam ? 'warn' : f.status === 'resolved' ? 'ok' : 'bad'}">${f.spam ? 'spam' : f.status === 'resolved' ? 'resuelto' : 'nuevo'}</span></td></tr>`).join('') + '</table>'
+        : '<div class="empty">Sin reportes</div>';
+      er.innerHTML = issues.length ? `<table><tr><th>Dónde</th><th>Error</th><th class="num">Veces</th><th class="num">Usuarios</th><th>24 h</th><th>Última vez</th></tr>` +
+        issues.sort((a, b) => new Date(b.last) - new Date(a.last)).map((i) => {
+          const s = i.stats || [], m = Math.max(1, ...s);
+          return `<tr><td><span class="chip ${i.level === 'fatal' ? 'bad' : i.level === 'error' ? 'warn' : ''}">${esc(cfg.where[i.project] || i.project)}</span></td>
+            <td class="wrap"><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="small">${esc(i.culprit || '')}</div></td>
+            <td class="num">${i.count}</td><td class="num">${i.users ?? '—'}</td>
+            <td><span class="spark">${s.map((v) => `<i style="height:${Math.max(1, (v / m) * 18)}px"></i>`).join('')}</span></td>
+            <td>${ago(i.last)}</td></tr>`;
+        }).join('') + '</table>'
+        : '<div class="empty">Sin errores abiertos</div>';
+    }
+
+    paintTabs();
+    if (pass) load();
+  </script>
+</body>
+</html>
