@@ -137,6 +137,7 @@ export function exerciseCard(ctx, { item, index, day = null, isChallenge = false
     <div class="bd"><p class="tip"></p>
       <div class="upload"><label class="btn small"><input type="file" accept="image/*">${t('day.upload')}</label>
       ${isChallenge ? '' : `<button class="linkbtn nophoto">${t('day.doneNoPhoto')}</button>`}</div>
+      <p class="hint">${t('day.uploadHint')}</p>
       <div class="fbslot"></div></div></article>`);
   card.querySelector('.t').textContent = item.title;
   card.querySelector('.brief').textContent = item.brief;

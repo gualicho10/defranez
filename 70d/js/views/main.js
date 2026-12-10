@@ -3,12 +3,21 @@ import { t } from '../i18n.js';
 import { md, esc } from '../md.js';
 import { h, lcd, badge, segs, modal, qrSvg, exerciseCard } from './parts.js';
 import { renderDiagram } from '../diagram.js';
-import { isDayUnlocked, isDayComplete, markRead, answerQuiz, completeDayIfReady, rateDay } from '../progress.js';
+import { isDayUnlocked, isDayComplete, markRead, answerQuiz, completeDayIfReady, rateDay, nextStep } from '../progress.js';
 import { icon } from '../icons.js';
 import { PUBLIC_URL } from '../config.js';
 
 const completedCount = p => Object.values(p.days || {}).filter(d => d.completedAt).length;
 export const currentDay = (ctx) => ctx.content.days.find(d => !ctx.progress.days?.[d.n]?.completedAt) || null;
+
+const STEP_HREF = { read: '', out: '/salida', quiz: '/quiz' };
+/** Botón grande "Empezar el curso" / "Seguir: día N, …" hacia lo que toca. */
+export function nextButton(ctx, cls = 'btn red block') {
+  const ns = nextStep(ctx.progress, ctx.content.days);
+  if (!ns.n) return h(`<a class="${cls}" href="#/expedicion">${t('home.expedition')}</a>`);
+  const label = ns.started ? t('next.go', { n: ns.n, step: t('next.' + ns.step) }) : t('next.start');
+  return h(`<a class="${cls}" href="#/dia/${ns.n}${STEP_HREF[ns.step]}">${label}</a>`);
+}
 
 // ── Bienvenida ─────────────────────────────────────────
 export function welcome(root, params, ctx) {
@@ -55,14 +64,12 @@ export function home(root, params, ctx) {
     root.innerHTML = `<div class="kicker">${t('home.kicker')}</div><h1 class="h-display">${t('home.allDone')}</h1>
       <p class="lede">${esc(ctx.content.expedition.intro.split('\n')[0])}</p><a class="btn red" href="#/expedicion">${t('home.expedition')}</a>`;
   } else {
-    const st = p.days?.[d.n] || {};
-    const exDone = d.exercises.every(e => st.exercises?.[e.id]?.done);
-    const [label, href] = !st.read ? [t('home.read'), `#/dia/${d.n}`] : !exDone ? [t('home.out'), `#/dia/${d.n}/salida`] : [t('home.quiz'), `#/dia/${d.n}/quiz`];
     root.innerHTML = `<div class="kicker">${t('home.kicker')} · ${t('home.day', { n: d.n })}</div>
       <h1 class="h-display"></h1><p class="lede"></p>
       <p class="mono muted" style="font-size:13px">${t('home.minutes', d.minutes)}</p>
       <div class="card mt"><div class="label">${t('day.learn')}</div><ul class="learn" style="margin:10px 0 0;padding-left:20px"></ul></div>
-      <a class="btn red block mt" href="${href}">${label}</a>`;
+      <div class="cta mt"></div>`;
+    root.querySelector('.cta').appendChild(nextButton(ctx));
     root.querySelector('h1').textContent = d.title;
     root.querySelector('.lede').textContent = d.subtitle;
     const ul = root.querySelector('.learn');
@@ -80,7 +87,8 @@ export function home(root, params, ctx) {
 export function course(root, params, ctx) {
   const p = ctx.progress; const cur = currentDay(ctx);
   root.innerHTML = `<div class="kicker">EOS 70D</div><h1 class="h-display">${t('course.title')}</h1>
-    <p><a class="btn small outline" href="#/indice">☰ ${t('nav.toc')}</a></p>`;
+    <div class="cta"></div><p><a class="btn small outline" href="#/indice">${icon('toc')} ${t('nav.toc')}</a></p>`;
+  root.querySelector('.cta').appendChild(nextButton(ctx));
   const part = (title, range) => root.appendChild(h(`<div class="part-h"><span class="p">${title}</span><span class="label">${range}</span></div>`));
   const list = days => {
     const ul = h('<ul class="daylist"></ul>');
@@ -101,16 +109,24 @@ export function course(root, params, ctx) {
   root.appendChild(x);
 }
 
+const partDone = (p, d, k) => {
+  const st = p.days?.[d.n] || {};
+  if (st.completedAt) return true;
+  if (k === 'leccion') return !!st.read;
+  if (k === 'salida') return d.exercises.every(e => st.exercises?.[e.id]?.done);
+  return d.quiz.every((_, i) => st.quiz?.[i] !== undefined);
+};
+
 // ── Día ────────────────────────────────────────────────
 export function day(root, { n, tab, section }, ctx) {
   const d = ctx.content.days[n - 1];
   if (!isDayUnlocked(ctx.progress, n)) {
-    root.innerHTML = `<div class="kicker">${t('home.day', { n })}</div><h1 class="h-display"></h1><p class="lede">${t('day.locked')}</p><a class="btn outline" href="#/curso">${t('nav.course')}</a>`;
-    root.querySelector('h1').textContent = d.title; return;
+    root.innerHTML = `<div class="kicker">${t('home.day', { n })}</div><h1 class="h-display"></h1><p class="lede">${t('day.locked')}</p><div class="cta"></div>`;
+    root.querySelector('h1').textContent = d.title; root.querySelector('.cta').appendChild(nextButton(ctx)); return;
   }
   root.innerHTML = `<div class="kicker">${t('home.day', { n })} · ${d.part === 1 ? 'Con el sobrino' : 'Paisaje'}</div>
     <h1 class="h-display"></h1><p class="lede"></p>
-    <nav class="tabs">${['leccion', 'salida', 'quiz'].map(k => `<a href="#/dia/${n}/${k}" class="${k === tab ? 'active' : ''}">${t('day.tab.' + k)}</a>`).join('')}</nav>
+    <nav class="tabs">${['leccion', 'salida', 'quiz'].map(k => `<a href="#/dia/${n}/${k}" class="${k === tab ? 'active' : ''}${partDone(ctx.progress, d, k) ? ' ok' : ''}">${t('day.tab.' + k)}</a>`).join('')}</nav>
     <div class="body"></div>`;
   root.querySelector('h1').textContent = d.title;
   root.querySelector('.lede').textContent = d.subtitle;
@@ -241,7 +257,8 @@ function rateCard(ctx, d, compact = false) {
 // ── Índice ─────────────────────────────────────────────
 export function toc(root, params, ctx) {
   const p = ctx.progress; const cur = currentDay(ctx);
-  root.innerHTML = `<div class="kicker">EOS 70D</div><h1 class="h-display">${t('toc.title')}</h1><p class="lede">${t('toc.lede')}</p><div class="toc"></div>`;
+  root.innerHTML = `<div class="kicker">EOS 70D</div><h1 class="h-display">${t('toc.title')}</h1><p class="lede">${t('toc.lede')}</p><div class="cta"></div><div class="toc"></div>`;
+  root.querySelector('.cta').appendChild(nextButton(ctx));
   const box = root.querySelector('.toc');
   const text = (tag, txt, attrs = '') => { const e = h(`<${tag} ${attrs}></${tag}>`); e.textContent = txt; return e; };
   const link = (href, txt) => { const li = h('<li></li>'); li.appendChild(text('a', txt, `href="${href}"`)); return li; };

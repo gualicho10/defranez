@@ -6,7 +6,7 @@ export default {
   learn: [
     'Cómo se sostiene la 70D para que las fotos salgan firmes.',
     'El modo automático (A+), el zoom y cómo ver lo que sacaste.',
-    'Dejar la calidad al máximo y pasar las fotos al iPhone.',
+    'Dejar la calidad al máximo y pasar las fotos a la Mac.',
   ],
   sections: [
     {
@@ -60,21 +60,20 @@ No borres nada en la cámara durante el viaje. Lo que hoy parece mala, en casa p
       diagram: { view: 'back', highlight: ['ctl-menu', 'ctl-set'] },
     },
     {
-      h: 'Pasar las fotos al iPhone',
-      body: `Para subir tus ejercicios a este curso, las fotos tienen que llegar al iPhone. La 70D tiene wifi propio: instalá **Canon Camera Connect** (gratis, en la App Store).
+      h: 'Pasar las fotos a la Mac',
+      body: `Las fotos de los ejercicios se suben **desde la Mac**: así llegan enteras, con todos sus datos (apertura, velocidad, ISO), que es justo lo que este curso lee para darte feedback. Lo que subas arma tu **Bitácora**.
 
-La primera vez lleva unos minutos; después es tocar y listo. La app pasa el JPG con todos sus datos (apertura, velocidad, ISO), que es justo lo que este curso lee para darte feedback.`,
+Te conviene hacerlo al volver de cada salida, con un mate al lado.`,
       steps: [
-        'En la cámara: MENU → pestaña de la llave amarilla número 3 → Wi-Fi → Activar.',
-        'Después, en la misma pestaña: Función Wi-Fi → el ícono del teléfono → poné un apodo y seguí los pasos.',
-        'En el iPhone: Ajustes → Wi-Fi → elegí la red que muestra la cámara (empieza con EOS70D).',
-        'Abrí Camera Connect → "Imágenes en cámara" → elegí las fotos → guardar. Quedan en Fotos.',
-        'Desde acá, "Subir foto" en cada ejercicio y elegilas de tu galería.',
+        'Apagá la cámara. Abrí la tapita del costado derecho (donde va la mano) y sacá la tarjeta: se aprieta y salta.',
+        'Ponela en la Mac: en la ranura SD si tiene, o con un adaptador USB-C a SD.',
+        'Abrí la app "Captura de Imagen" de la Mac, elegí la tarjeta, poné como destino una carpeta "Curso 70D" y tocá "Descargar todo".',
+        'Si ves cada foto repetida, es el par JPG + RAW: para el curso subí la .JPG.',
+        'Desde acá, en cada ejercicio tocá "Subir foto" y elegila de esa carpeta. Expulsá la tarjeta y volvela a la cámara.',
       ],
     },
   ],
   videos: [
-    { id: 'EFt5MWC4KVE', title: 'Cómo conectar tu Canon al teléfono con Camera Connect', lang: 'es', minutes: 8 },
     { id: 'g00zFoUFFcI', title: 'Recorrido por los menús de la Canon EOS 70D', lang: 'es', minutes: 20 },
   ],
   exercises: [

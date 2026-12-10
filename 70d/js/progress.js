@@ -64,6 +64,18 @@ export function mergeProgress(a, b) {
   return m;
 }
 
+/** Próximo paso del curso: primer día sin completar y qué parte le falta. */
+export function nextStep(p, dayDefs) {
+  const days = p?.days || {};
+  const started = Object.values(days).some(d => d.read || d.completedAt || Object.keys(d.exercises || {}).length);
+  const d = dayDefs.find(x => !days[x.n]?.completedAt);
+  if (!d) return { n: null, step: null, started: true };
+  const st = days[d.n] || {};
+  const exDone = d.exercises.every(e => st.exercises?.[e.id]?.done);
+  const step = exDone ? 'quiz' : st.read ? 'out' : 'read';
+  return { n: d.n, step, started };
+}
+
 /** Opinión del día: 1–5 y un comentario corto para Eze. */
 export function rateDay(p, n, { stars, comment = '' }, now) {
   const q = structuredClone(p); q.days ||= {}; q.days[n] ||= {};

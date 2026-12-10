@@ -27,5 +27,5 @@ export default {
     highlights: 'Hay partes quemadas (blanco puro, sin detalle). Probá compensar −1 con el dial de atrás.',
     shadows: 'Las sombras quedaron muy oscuras, casi negras. Probá compensar +1 o buscá un ángulo con más luz.',
   },
-  noexif: 'No pude leer los datos técnicos de esta foto (pasa con capturas de pantalla o fotos reenviadas). Para el feedback completo, subí el JPG que pasa Canon Camera Connect. Mientras, podés pedirle una segunda opinión a Claude.',
+  noexif: 'No pude leer los datos técnicos de esta foto (pasa con capturas de pantalla o fotos reenviadas). Para el feedback completo, subí el JPG tal como lo bajaste de la tarjeta a la Mac. Mientras, podés pedirle una segunda opinión a Claude.',
 };

@@ -14,7 +14,7 @@ Y mientras tanto, andá pensando en las fotos para los dos cuadros.`,
     intro: 'El final del viaje: elegí entre 4 y 5 fotos para imprimir en grande. Eze va a armar dos cuadros con las que más le gusten.',
     steps: [
       'Recorré tu bitácora y marcá hasta 5 candidatas.',
-      'Para cada una, subí el original de la cámara (el JPG grande, sin achicar). Desde Camera Connect elegí "imagen original" al guardar.',
+      'Para cada una, subí el original de la cámara (el JPG grande, sin achicar). Es el mismo archivo que bajaste de la tarjeta a la Mac, en la carpeta "Curso 70D".',
       'Mirá el chequeo de impresión: nitidez, ISO, resolución, luces quemadas.',
       'Elegí dos que funcionen como par y leé los consejos.',
       'Escribile una nota a Eze, si querés, y enviá.',
