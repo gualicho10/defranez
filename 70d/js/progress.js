@@ -36,6 +36,7 @@ export function completeDayIfReady(p, dayDef, now) {
 export function unlockedChallenges(p, now, total = 6, everyDays = 2) {
   if (!p?.day10CompletedAt) return 0;
   const days = (now - Date.parse(p.day10CompletedAt)) / 86400e3;
+  if (!Number.isFinite(days)) return 0;
   return Math.max(0, Math.min(total, 1 + Math.floor(days / everyDays)));
 }
 
@@ -59,4 +60,9 @@ export function mergeProgress(a, b) {
     m.days[n] = d;
   }
   return m;
+}
+
+/** Marca completos todos los días listos (p. ej. ejercicios en un equipo y quiz en otro). */
+export function completeAllReady(p, dayDefs, now) {
+  return dayDefs.reduce((q, d) => completeDayIfReady(q, d, now), p);
 }

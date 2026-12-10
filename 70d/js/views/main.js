@@ -78,7 +78,8 @@ export function home(root, params, ctx) {
 // ── Curso ──────────────────────────────────────────────
 export function course(root, params, ctx) {
   const p = ctx.progress; const cur = currentDay(ctx);
-  root.innerHTML = `<div class="kicker">EOS 70D</div><h1 class="h-display">${t('course.title')}</h1>`;
+  root.innerHTML = `<div class="kicker">EOS 70D</div><h1 class="h-display">${t('course.title')}</h1>
+    <p><a class="btn small outline" href="#/indice">☰ ${t('nav.toc')}</a></p>`;
   const part = (title, range) => root.appendChild(h(`<div class="part-h"><span class="p">${title}</span><span class="label">${range}</span></div>`));
   const list = days => {
     const ul = h('<ul class="daylist"></ul>');
@@ -100,7 +101,7 @@ export function course(root, params, ctx) {
 }
 
 // ── Día ────────────────────────────────────────────────
-export function day(root, { n, tab }, ctx) {
+export function day(root, { n, tab, section }, ctx) {
   const d = ctx.content.days[n - 1];
   if (!isDayUnlocked(ctx.progress, n)) {
     root.innerHTML = `<div class="kicker">${t('home.day', { n })}</div><h1 class="h-display"></h1><p class="lede">${t('day.locked')}</p><a class="btn outline" href="#/curso">${t('nav.course')}</a>`;
@@ -119,14 +120,15 @@ export function day(root, { n, tab }, ctx) {
     if (!before && ctx.progress.days?.[n]?.completedAt) celebrate(ctx, d);
   };
   ({ leccion: lesson, salida: outing, quiz })[tab](body, d, ctx, checkComplete);
+  if (section !== undefined) setTimeout(() => document.getElementById(`s${n}-${section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 
 function lesson(body, d, ctx) {
   const learn = h(`<div class="card"><div class="label">${t('day.learn')}</div><ul style="margin:10px 0 0;padding-left:20px"></ul></div>`);
   for (const l of d.learn) { const li = document.createElement('li'); li.textContent = l; learn.querySelector('ul').appendChild(li); }
   body.appendChild(learn);
-  for (const s of d.sections) {
-    const sec = h('<section></section>');
+  d.sections.forEach((s, si) => {
+    const sec = h(`<section id="s${d.n}-${si}" style="scroll-margin-top:70px"></section>`);
     const hd = h('<h2 class="h-section"></h2>'); hd.textContent = s.h; sec.appendChild(hd);
     sec.appendChild(h(`<div class="prose">${md(s.body)}</div>`));
     if (s.lcd) sec.appendChild(lcd(s.lcd));
@@ -137,7 +139,7 @@ function lesson(body, d, ctx) {
     }
     if (s.diagram) renderDiagram(sec, s.diagram);
     body.appendChild(sec);
-  }
+  });
   if (d.videos?.length) {
     const det = h(`<details class="more"><summary>${t('day.more')}</summary><div class="vids"></div></details>`);
     det.addEventListener('toggle', () => {
@@ -209,6 +211,43 @@ function celebrate(ctx, d) {
   const go = h(`<a class="btn red block" href="${d.n < 10 ? `#/dia/${d.n + 1}` : '#/expedicion'}">${d.n < 10 ? t('day.next', { n: d.n + 1 }) : t('home.expedition')}</a>`);
   c.appendChild(go);
   const m = modal(c); go.addEventListener('click', m.close);
+}
+
+// ── Índice ─────────────────────────────────────────────
+export function toc(root, params, ctx) {
+  const p = ctx.progress; const cur = currentDay(ctx);
+  root.innerHTML = `<div class="kicker">EOS 70D</div><h1 class="h-display">${t('toc.title')}</h1><p class="lede">${t('toc.lede')}</p><div class="toc"></div>`;
+  const box = root.querySelector('.toc');
+  const text = (tag, txt, attrs = '') => { const e = h(`<${tag} ${attrs}></${tag}>`); e.textContent = txt; return e; };
+  const link = (href, txt) => { const li = h('<li></li>'); li.appendChild(text('a', txt, `href="${href}"`)); return li; };
+  const sub = txt => text('li', txt, 'class="sub"');
+  const parts = [[1, t('course.part1')], [2, t('course.part2')]];
+  for (const [part, title] of parts) {
+    box.appendChild(h(`<div class="part">${title}</div>`));
+    for (const d of ctx.content.days.filter(x => x.part === part)) {
+      const done = !!p.days?.[d.n]?.completedAt; const open = isDayUnlocked(p, d.n);
+      const ch = h(`<div class="chap${open ? '' : ' locked'}"><a class="hd" href="#/dia/${d.n}"><span class="n">${String(d.n).padStart(2, '0')}</span><span class="t"></span><span class="s">${done ? '●' : cur?.n === d.n ? '○ hoy' : open ? '○' : '—'}</span></a><ul></ul></div>`);
+      ch.querySelector('.t').textContent = d.title;
+      const ul = ch.querySelector('ul');
+      ul.appendChild(sub(t('toc.lesson')));
+      d.sections.forEach((s, si) => ul.appendChild(link(`#/dia/${d.n}/leccion/${si}`, s.h)));
+      ul.appendChild(sub(t('toc.outing')));
+      d.exercises.forEach(e => ul.appendChild(link(`#/dia/${d.n}/salida`, e.title)));
+      ul.appendChild(sub(t('toc.quiz')));
+      if (!open) { const n = text('li', t('toc.lockedNote'), 'class="muted"'); ul.appendChild(n); }
+      box.appendChild(ch);
+    }
+  }
+  const x = ctx.content.expedition;
+  box.appendChild(h(`<div class="part">${t('course.part3')}</div>`));
+  const ex = h(`<div class="chap${p.day10CompletedAt ? '' : ' locked'}"><a class="hd" href="#/expedicion"><span class="n">△</span><span class="t"></span><span class="s">6</span></a><ul></ul></div>`);
+  ex.querySelector('.t').textContent = t('nav.expedition');
+  x.challenges.forEach((c, i) => ex.querySelector('ul').appendChild(link('#/expedicion', `${i + 1}. ${c.title}`)));
+  box.appendChild(ex);
+  const cu = h(`<div class="chap${p.day10CompletedAt ? '' : ' locked'}"><a class="hd" href="#/cuadros"><span class="n">▭</span><span class="t"></span><span class="s">${t('toc.final')}</span></a><ul></ul></div>`);
+  cu.querySelector('.t').textContent = t('nav.cuadros');
+  x.cuadros.steps.forEach(st => cu.querySelector('ul').appendChild(text('li', st, 'class="muted"')));
+  box.appendChild(cu);
 }
 
 export { isDayComplete };

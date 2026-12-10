@@ -23,7 +23,7 @@ export function lcd({ mode, f, shutter, iso } = {}) {
 export function lcdFromExif(e) {
   if (!e) return h('<div class="lcd"><span class="k">sin datos técnicos</span></div>');
   return h(`<div class="lcd"><span class="mode">${esc(e.mode === 'auto' ? 'A+' : e.mode)}</span>
-    <span>${esc(fmtF(e.fNumber))}</span><span>${esc(fmtShutter(e.exposure))}</span><span><span class="k">ISO</span>${e.iso}</span><span>${Math.round(e.focal)}mm</span></div>`);
+    <span>${esc(fmtF(e.fNumber))}</span><span>${esc(fmtShutter(e.exposure))}</span><span><span class="k">ISO</span>${esc(String(e.iso))}</span><span>${Math.round(e.focal)}mm</span></div>`);
 }
 
 export function targetLcd(target = {}) {
@@ -158,7 +158,7 @@ export function exerciseCard(ctx, { item, index, day = null, isChallenge = false
     } catch (err) {
       fbslot.innerHTML = '';
       const p = h('<p class="mt"></p>');
-      p.textContent = err.code === 'raw' ? t('fb.raw') : t('err.generic');
+      p.textContent = err.code === 'raw' ? t('fb.raw') : (err.code === 'resize' || /decode|bitmap|image/i.test(err.message)) ? t('err.heic') : t('err.generic');
       fbslot.appendChild(p);
     }
     e.target.value = '';

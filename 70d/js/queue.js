@@ -3,13 +3,14 @@ export function createQueue(store, sender) {
   let running = null;
   const read = async () => (await store.get()) || [];
   async function drainOnce() {
-    let items = await read(); let sent = 0;
+    let items = await read(); let sent = 0, dropped = 0;
     while (items.length) {
-      try { await sender(items[0]); } catch { break; }
-      items = items.slice(1); sent++;
+      try { await sender(items[0]); sent++; }
+      catch (e) { if (!e?.permanent) break; dropped++; }
+      items = items.slice(1);
       await store.set(items);
     }
-    return { sent, left: items.length };
+    return { sent, dropped, left: items.length };
   }
   return {
     async enqueue(item) { await store.set([...(await read()), item]); },

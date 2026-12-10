@@ -12,5 +12,7 @@ export async function resizeImage(file, maxSide = 2000, quality = 0.85) {
   sc.getContext('2d').drawImage(c, 0, 0, sc.width, sc.height);
   const pixels = sc.getContext('2d').getImageData(0, 0, sc.width, sc.height).data;
   bmp.close?.();
+  c.width = c.height = 0; sc.width = sc.height = 0; // libera memoria de canvas en iPhone
+  if (!blob) throw Object.assign(new Error('resize_failed'), { code: 'resize' });
   return { blob, width: w, height: h, origWidth: Math.round(w / scale), origHeight: Math.round(h / scale), pixels };
 }

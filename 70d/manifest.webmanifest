@@ -1,7 +1,6 @@
 {
   "name": "EOS 70D · Curso de Yamila",
   "short_name": "70D",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#efe6d2",

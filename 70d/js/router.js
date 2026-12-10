@@ -1,7 +1,7 @@
 // Router por hash.
 const SIMPLE = {
   '': 'home', 'curso': 'course', 'bitacora': 'logbook', 'expedicion': 'expedition',
-  'cuadros': 'cuadros', 'ajustes': 'settings', 'bienvenida': 'welcome',
+  'cuadros': 'cuadros', 'ajustes': 'settings', 'bienvenida': 'welcome', 'indice': 'toc',
 };
 const TABS = ['leccion', 'salida', 'quiz'];
 const HOME = () => ({ name: 'home', params: {} });
@@ -13,6 +13,8 @@ export function parseRoute(hash) {
     const n = Number(parts[1]);
     const tab = parts[2] || 'leccion';
     if (!Number.isInteger(n) || n < 1 || n > 10 || !TABS.includes(tab)) return HOME();
+    const section = Number(parts[3]);
+    if (tab === 'leccion' && parts[3] !== undefined && Number.isInteger(section) && section >= 0) return { name: 'day', params: { n, tab, section } };
     return { name: 'day', params: { n, tab } };
   }
   if (parts.length === 1 && SIMPLE[parts[0]]) return { name: SIMPLE[parts[0]], params: {} };

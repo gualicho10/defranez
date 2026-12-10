@@ -1,9 +1,11 @@
 // Textos de interfaz (español).
 export default {
   'app.title': 'EOS 70D · Curso',
-  'nav.home': 'Hoy', 'nav.course': 'Curso', 'nav.logbook': 'Bitácora', 'nav.expedition': 'Expedición', 'nav.cuadros': 'Dos cuadros', 'nav.settings': 'Ajustes',
+  'nav.home': 'Hoy', 'nav.course': 'Curso', 'nav.logbook': 'Bitácora', 'nav.expedition': 'Expedición', 'nav.cuadros': 'Dos cuadros', 'nav.settings': 'Ajustes', 'nav.toc': 'Índice',
+  'toc.title': 'Índice', 'toc.lede': 'Todo el curso por capítulos. Tocá un título para ir directo a esa parte.', 'toc.chapter': 'Capítulo {n}', 'toc.lesson': 'Lección', 'toc.outing': 'Salida', 'toc.quiz': 'Quiz · 3 preguntas', 'toc.lockedNote': 'se abre al completar el anterior', 'toc.final': 'Final',
   'notoken.title': 'Este curso es un regalo',
   'notoken.body': 'Abrí el link que te llegó por mail 💌 — trae una llave única para que tu progreso te acompañe en la Mac y en el iPhone.',
+  'notoken.paste': '¿Ya tenés el link? Pegalo acá:', 'notoken.go': 'Entrar', 'notoken.bad': 'Ese link no tiene la llave del curso.',
   'welcome.kicker': 'Un regalo para Yamila',
   'welcome.title': 'Mirar la <i>Patagonia</i> con otros ojos.',
   'welcome.lede': 'Un curso de diez días para tu Canon EOS 70D. Sin tecnicismos, a tu ritmo, con la cámara en la mano.',
@@ -47,5 +49,5 @@ export default {
   'settings.share': 'Tus fotos también le llegan a Eze, así puede acompañarte en el viaje.',
   'settings.queue': 'Fotos esperando señal: {n}', 'settings.retry': 'Reintentar ahora', 'settings.version': 'Versión',
   'settings.badges': 'Tus insignias',
-  'err.generic': 'Algo no salió. Probá de nuevo en un rato.', 'saved': 'Guardado',
+  'err.generic': 'Algo no salió. Probá de nuevo en un rato.', 'err.dropped': 'Una foto no se pudo subir y quedó fuera. Probá subirla de nuevo desde el ejercicio.', 'err.heic': 'No pude abrir esa foto. Probá con la versión JPG (Camera Connect la guarda así).', 'saved': 'Guardado',
 };
