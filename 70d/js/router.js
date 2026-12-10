@@ -23,18 +23,17 @@ const views = {};
 export function registerView(name, render) { views[name] = render; }
 
 export function start(root, ctx, { guard } = {}) {
-  const go = () => {
+  const go = (keepScroll = false) => {
     let route = parseRoute(location.hash);
     if (guard) route = guard(route) || route;
     const render = views[route.name] || views.home;
-    root.innerHTML = '';
     root.dataset.view = route.name;
     render(root, route.params, ctx);
     document.querySelectorAll('[data-nav]').forEach(a =>
       a.classList.toggle('active', a.dataset.nav === route.name || (route.name === 'day' && a.dataset.nav === 'course')));
-    window.scrollTo(0, 0);
+    if (keepScroll !== true) window.scrollTo(0, 0);
   };
   window.addEventListener('hashchange', go);
-  ctx.rerender = go;
+  ctx.rerender = () => go(true);
   go();
 }
