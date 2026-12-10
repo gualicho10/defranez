@@ -15,5 +15,6 @@ Disallow: /v1.html
 Disallow: /examples/
 Disallow: /docs/
 Disallow: /graphify-out/
+Disallow: /70d/
 
 Sitemap: https://defranez.com/sitemap.xml

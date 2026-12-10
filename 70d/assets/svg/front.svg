@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="EOS 70D vista frontal">
+<style>.b{fill:#fff;stroke:#1a1a1a;stroke-width:1.5}.f{fill:none;stroke:#1a1a1a;stroke-width:1.2}.d{fill:#1a1a1a}.t{font:500 11px 'DM Mono',monospace;fill:#1a1a1a}.v{font:400 10px 'DM Mono',monospace;fill:#8a8170}</style>
+<text class="v" x="20" y="30">VISTA FRONTAL · la cámara te mira</text>
+<path class="b" d="M100 150 q0 -22 22 -24 l170 -12 q24 -56 108 -56 q84 0 108 56 l170 12 q22 2 22 24 v250 q0 24 -24 24 h-552 q-24 0 -24 -24z"/>
+<g id="ctl-grip"><path class="b" d="M100 170 q0 -20 22 -22 h96 q20 0 24 24 v210 q-4 42 -40 42 h-80 q-22 0 -22 -24z"/><path class="f" d="M120 190v190M140 190v190"/></g>
+<g id="ctl-mic"><circle class="d" cx="350" cy="112" r="2"/><circle class="d" cx="358" cy="112" r="2"/><circle class="d" cx="354" cy="118" r="2"/><circle class="d" cx="442" cy="112" r="2"/><circle class="d" cx="450" cy="112" r="2"/><circle class="d" cx="446" cy="118" r="2"/></g>
+<text class="t" x="560" y="200">EOS 70D</text>
+<!-- montura + lente -->
+<circle class="b" cx="400" cy="290" r="118"/>
+<circle class="b" cx="400" cy="290" r="100"/>
+<circle class="f" cx="400" cy="290" r="78"/>
+<circle class="f" cx="400" cy="290" r="52"/>
+<circle class="f" cx="400" cy="290" r="26"/>
+<g id="ctl-dof-preview"><rect class="b" x="262" y="370" width="16" height="26" rx="5"/></g>
+<g id="ctl-flash-btn"><circle class="b" cx="548" cy="236" r="13"/><path class="d" d="M550 226 l-7 11h6l-3 10 8 -13h-6z"/></g>
+<g id="ctl-lens-release"><circle class="b" cx="540" cy="330" r="17"/><circle class="f" cx="540" cy="330" r="10"/></g>
+</svg>

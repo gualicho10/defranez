@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Lente EF-S 18-135mm IS STM de costado">
+<style>.b{fill:#fff;stroke:#1a1a1a;stroke-width:1.5}.f{fill:none;stroke:#1a1a1a;stroke-width:1.2}.d{fill:#1a1a1a}.t{font:600 11px 'DM Mono',monospace;fill:#1a1a1a}.s{font:500 10px 'DM Mono',monospace;fill:#1a1a1a}.v{font:400 10px 'DM Mono',monospace;fill:#8a8170}</style>
+<text class="v" x="20" y="30">EL LENTE DE COSTADO · EF-S 18-135mm f/3.5-5.6 IS STM</text>
+<!-- cámara (recorte) -->
+<path class="f" d="M660 130 h120 M660 370 h120 M660 130 v240"/>
+<text class="v" x="690" y="255">cámara</text>
+<!-- barril -->
+<rect class="b" x="560" y="160" width="100" height="180"/>
+<g id="ctl-zoom-ring"><rect class="b" x="300" y="150" width="250" height="200"/>
+<path class="f" d="M310 150v200M322 150v200M334 150v200M346 150v200M358 150v200M370 150v200M382 150v200M394 150v200M406 150v200M418 150v200M430 150v200M442 150v200M454 150v200M466 150v200M478 150v200M490 150v200M502 150v200M514 150v200M526 150v200M538 150v200"/></g>
+<g id="ctl-focal-scale"><rect class="b" x="300" y="352" width="250" height="26"/><text class="s" x="306" y="370">135  85  50  35  24  18</text><path class="d" d="M560 352v26h3v-26z"/></g>
+<rect class="b" x="200" y="165" width="100" height="170"/>
+<g id="ctl-focus-ring"><rect class="b" x="110" y="158" width="90" height="184"/><path class="f" d="M118 158v184M126 158v184M134 158v184M142 158v184M150 158v184M158 158v184M166 158v184M174 158v184M182 158v184M190 158v184"/></g>
+<rect class="b" x="80" y="150" width="30" height="200"/>
+<text class="v" x="20" y="255">frente</text>
+<g id="ctl-af-mf"><rect class="b" x="580" y="186" width="60" height="22" rx="4"/><rect class="d" x="585" y="190" width="18" height="14" rx="2"/><text class="s" x="580" y="180">AF  MF</text></g>
+<g id="ctl-is-switch"><rect class="b" x="580" y="240" width="60" height="22" rx="4"/><rect class="d" x="585" y="244" width="18" height="14" rx="2"/><text class="s" x="572" y="234">STABILIZER</text><text class="s" x="580" y="276">ON  OFF</text></g>
+</svg>

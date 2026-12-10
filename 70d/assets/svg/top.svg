@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="EOS 70D vista superior">
+<style>.b{fill:#fff;stroke:#1a1a1a;stroke-width:1.5}.f{fill:none;stroke:#1a1a1a;stroke-width:1.2}.d{fill:#1a1a1a}.t{font:500 11px 'DM Mono',monospace;fill:#1a1a1a}.s{font:500 9px 'DM Mono',monospace;fill:#1a1a1a}.v{font:400 10px 'DM Mono',monospace;fill:#8a8170}</style>
+<text class="v" x="20" y="30">VISTA SUPERIOR · el lente apunta hacia abajo</text>
+<!-- lente -->
+<path class="b" d="M318 330 h164 v40 h6 v100 h-176 v-100 h6z"/>
+<path class="f" d="M318 380 h164 M318 400 h164 M318 440 h164"/>
+<!-- cuerpo -->
+<path class="b" d="M120 205 q0 -20 20 -24 l120 -18 q40 -40 140 -40 q100 0 140 40 l120 18 q20 4 20 24 v120 q0 18 -20 18 h-520 q-20 0 -20 -18z"/>
+<!-- prisma -->
+<path class="f" d="M300 175 q100 -36 200 0 v150 h-200z"/>
+<g id="ctl-hotshoe"><rect class="b" x="355" y="190" width="90" height="70" rx="3"/><rect class="f" x="370" y="203" width="60" height="44"/><circle class="d" cx="400" cy="225" r="5"/><circle class="d" cx="388" cy="238" r="2"/><circle class="d" cx="412" cy="238" r="2"/></g>
+<!-- izquierda: dial de modos + encendido -->
+<g id="ctl-mode-dial"><circle class="b" cx="200" cy="245" r="56"/><circle class="b" cx="200" cy="245" r="16"/><circle class="d" cx="200" cy="245" r="5"/>
+<text class="s" x="192" y="205">M</text><text class="s" x="225" y="218">Av</text><text class="s" x="240" y="250">Tv</text><text class="s" x="225" y="282">P</text><text class="s" x="190" y="292">A+</text><text class="s" x="158" y="275">SCN</text><text class="s" x="155" y="235">C</text><text class="s" x="165" y="213">B</text></g>
+<g id="ctl-power"><rect class="b" x="150" y="308" width="104" height="22" rx="11"/><rect class="d" x="200" y="312" width="22" height="14" rx="7"/><text class="s" x="134" y="350">OFF</text><text class="s" x="190" y="350">ON</text><text class="s" x="236" y="350">▶︎■</text></g>
+<!-- derecha -->
+<g id="ctl-af"><circle class="b" cx="512" cy="204" r="9"/><text class="s" x="504" y="186">AF</text></g>
+<g id="ctl-drive"><circle class="b" cx="545" cy="204" r="9"/><text class="s" x="529" y="186">DRIVE</text></g>
+<g id="ctl-iso"><circle class="b" cx="578" cy="204" r="9"/><text class="s" x="569" y="186">ISO</text></g>
+<g id="ctl-metering"><circle class="b" cx="611" cy="204" r="9"/><circle class="f" cx="611" cy="204" r="3"/></g>
+<g id="ctl-lcd-light"><circle class="b" cx="644" cy="204" r="9"/><text class="s" x="639" y="186">☀</text></g>
+<g id="ctl-lcd-top"><rect class="b" x="500" y="226" width="160" height="84" rx="4"/><rect class="f" x="510" y="236" width="140" height="64"/><text class="t" x="520" y="262">5.6  250</text><text class="s" x="520" y="286">ISO 100  [ 999 ]</text></g>
+<g id="ctl-main-dial"><rect class="b" x="560" y="318" width="70" height="16" rx="8"/><path class="f" d="M568 318v16M578 318v16M588 318v16M598 318v16M608 318v16M618 318v16"/></g>
+<g id="ctl-af-area"><rect class="b" x="640" y="316" width="22" height="18" rx="4"/></g>
+<g id="ctl-shutter"><circle class="b" cx="690" cy="300" r="20"/><circle class="b" cx="690" cy="300" r="12"/></g>
+</svg>

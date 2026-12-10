@@ -1,0 +1,62 @@
+// Modelo de progreso del curso (puro, inmutable).
+export const emptyProgress = () => ({ v: 1, onboarded: false, days: {}, badges: [] });
+
+const clone = p => JSON.parse(JSON.stringify(p || emptyProgress()));
+const dayOf = (p, n) => (p.days[n] ||= { exercises: {}, quiz: {} });
+
+export function isDayComplete(p, dayDef) {
+  const d = p?.days?.[dayDef.n];
+  if (!d) return false;
+  return dayDef.exercises.every(e => d.exercises?.[e.id]?.done)
+    && dayDef.quiz.every((_, i) => d.quiz?.[i] !== undefined);
+}
+export const isDayUnlocked = (p, n) => n === 1 || !!p?.days?.[n - 1]?.completedAt;
+
+export function markExercise(p, n, exerciseId, photoId) {
+  const q = clone(p); const d = dayOf(q, n);
+  const e = (d.exercises[exerciseId] ||= { done: true, photoIds: [] });
+  e.done = true; e.photoIds ||= [];
+  if (photoId && !e.photoIds.includes(photoId)) e.photoIds.push(photoId);
+  return q;
+}
+export function answerQuiz(p, n, qi, choice) {
+  const q = clone(p); dayOf(q, n).quiz[qi] = choice; return q;
+}
+export function markRead(p, n) { const q = clone(p); dayOf(q, n).read = true; return q; }
+
+export function completeDayIfReady(p, dayDef, now) {
+  if (!isDayComplete(p, dayDef) || p.days[dayDef.n].completedAt) return p;
+  const q = clone(p); const iso = now.toISOString();
+  q.days[dayDef.n].completedAt = iso;
+  if (!q.badges.includes('day-' + dayDef.n)) q.badges.push('day-' + dayDef.n);
+  if (dayDef.n === 10) q.day10CompletedAt = iso;
+  return q;
+}
+
+export function unlockedChallenges(p, now, total = 6, everyDays = 2) {
+  if (!p?.day10CompletedAt) return 0;
+  const days = (now - Date.parse(p.day10CompletedAt)) / 86400e3;
+  return Math.max(0, Math.min(total, 1 + Math.floor(days / everyDays)));
+}
+
+const earliest = (a, b) => (!a ? b : !b ? a : (a < b ? a : b));
+export function mergeProgress(a, b) {
+  const A = { ...emptyProgress(), ...(a || {}) }, B = { ...emptyProgress(), ...(b || {}) };
+  const m = { v: 1, onboarded: !!(A.onboarded || B.onboarded), days: {}, badges: [...new Set([...(A.badges || []), ...(B.badges || [])])] };
+  const d10 = earliest(A.day10CompletedAt, B.day10CompletedAt); if (d10) m.day10CompletedAt = d10;
+  const cu = A.cuadros?.sentAt || B.cuadros?.sentAt ? { sentAt: earliest(A.cuadros?.sentAt, B.cuadros?.sentAt) } : null;
+  if (cu) m.cuadros = cu;
+  for (const n of new Set([...Object.keys(A.days || {}), ...Object.keys(B.days || {})])) {
+    const x = A.days?.[n] || {}, y = B.days?.[n] || {};
+    const ex = {};
+    for (const id of new Set([...Object.keys(x.exercises || {}), ...Object.keys(y.exercises || {})])) {
+      const ids = [...new Set([...(x.exercises?.[id]?.photoIds || []), ...(y.exercises?.[id]?.photoIds || [])])];
+      ex[id] = { done: true, photoIds: ids };
+    }
+    const d = { exercises: ex, quiz: { ...(y.quiz || {}), ...(x.quiz || {}) } };
+    if (x.read || y.read) d.read = true;
+    const c = earliest(x.completedAt, y.completedAt); if (c) d.completedAt = c;
+    m.days[n] = d;
+  }
+  return m;
+}
