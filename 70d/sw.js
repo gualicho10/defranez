@@ -1,5 +1,5 @@
 // Service worker: cache-first para la app y el contenido; red para Supabase y videos.
-const VERSION = 'curso70d-v16';
+const VERSION = 'curso70d-v17';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {

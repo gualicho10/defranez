@@ -107,7 +107,13 @@ async function boot() {
   });
 }
 
+const T0 = performance.now();
 boot();
+// Pantalla de inicio: se muestra al menos 1,6 s y se desvanece.
+setTimeout(() => {
+  const sp = document.getElementById('splash'); if (!sp) return;
+  sp.classList.add('out'); setTimeout(() => sp.remove(), 600);
+}, Math.max(0, 1600 - (performance.now() - T0)));
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   // Si ya había una versión y llega otra, recargar una vez para no mezclar archivos viejos y nuevos.
   const hadController = !!navigator.serviceWorker.controller;

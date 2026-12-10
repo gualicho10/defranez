@@ -176,7 +176,7 @@ export async function cuadros(root, params, ctx) {
 export async function settings(root, params, ctx) {
   root.innerHTML = `<div class="kicker">EOS 70D</div><h1 class="h-display">${t('settings.title')}</h1>
     <section><h2 class="h-section">${t('settings.phone')}</h2><p class="muted">${t('settings.phoneB')}</p><div class="qr"></div></section>
-    <section><h2 class="h-section">${t('settings.badges')}</h2><div class="badges"></div></section>
+    <section><h2 class="h-section">${t('settings.badges')}</h2><div class="badges named"></div></section>
     <section><p class="card">${t('settings.share')}</p><p class="queue muted"></p></section>
     <p class="label mt">${t('settings.version')} 1.0</p>`;
   qrSvg(`${PUBLIC_URL}?k=${ctx.token}`).then(svg => { root.querySelector('.qr').innerHTML = svg; }).catch(() => {});
