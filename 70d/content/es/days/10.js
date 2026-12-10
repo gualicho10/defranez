@@ -84,5 +84,5 @@ Desde mañana empieza la **Expedición**: sin lecciones, solo retos cortos para 
     { q: 'El histograma está cortado contra el borde derecho. ¿Qué significa?', options: ['Sombras empastadas', 'Altas luces quemadas', 'Foto perfecta'], answer: 1, why: 'Pegado a la derecha = blancos sin detalle. Bajá la exposición.' },
     { q: '¿Por qué usar M en un paisaje con luz estable?', options: ['Porque la exposición no cambia entre fotos', 'Porque enfoca mejor', 'Porque tiene menos ruido'], answer: 0, why: 'En M la exposición queda fija: ideal para series y panorámicas parejas.' },
   ],
-  badge: { name: 'Graduada', glyph: 'M' },
+  badge: { name: 'Graduada', glyph: 'M', icon: 'grad' },
 };

@@ -74,5 +74,5 @@ Como sacás en RAW + JPG, el estilo solo afecta al JPG: el RAW guarda todo igual
     { q: 'AWB "apaga" el naranja del atardecer. ¿Qué hacés?', options: ['Paso a Luz de día', 'Paso a Tungsteno', 'Subo el ISO'], answer: 0, why: 'Con Luz de día la cámara no corrige el tono cálido y el atardecer conserva su color.' },
     { q: 'Si sacás en RAW + JPG, ¿qué cambia el estilo de imagen?', options: ['Los dos archivos', 'Solo el JPG', 'Solo el RAW'], answer: 1, why: 'El estilo afecta al JPG; el RAW guarda toda la información para revelar después.' },
   ],
-  badge: { name: 'Paleta propia', glyph: '◒' },
+  badge: { name: 'Paleta propia', glyph: '◒', icon: 'palette' },
 };

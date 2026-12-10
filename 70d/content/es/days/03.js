@@ -86,5 +86,5 @@ Y al revés: ante un fondo muy oscuro, la cámara aclara de más. Compensá **�
     { q: '¿Cuál de estas NO regula la cantidad de luz?', options: ['La apertura', 'La velocidad', 'El zoom'], answer: 2, why: 'Apertura, velocidad e ISO forman el triángulo de exposición. El zoom cambia el encuadre.' },
     { q: 'El dial de atrás no compensa nada. ¿Qué puede ser?', options: ['La palanca LOCK está trabada', 'Se rompió', 'Hay que estar en A+'], answer: 0, why: 'LOCK traba el dial de atrás. Llevala a la izquierda. (Y en A+ no se puede compensar: usá P).' },
   ],
-  badge: { name: 'Cazadora de luz', glyph: 'III' },
+  badge: { name: 'Cazadora de luz', glyph: 'III', icon: 'light' },
 };

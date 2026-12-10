@@ -28,14 +28,17 @@ h1,h2,h3{margin:0;font-weight:300}
 
 /* Layout */
 .shell{min-height:100vh;display:flex}
-.sidebar{width:var(--side);flex:none;position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column}
+.sidebar{width:var(--side);flex:none;position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:#fdfbf6;display:flex;flex-direction:column}
 .sidebar .brand{padding:22px 24px 18px}
 .sidebar .brand .t{font:300 26px/1.05 var(--serif)}
 .sidebar .brand .t i{font-style:italic}
 .sidebar nav{padding:6px 0;display:flex;flex-direction:column}
-.sidebar nav a{display:flex;gap:12px;align-items:baseline;padding:9px 24px;text-decoration:none;font:400 15px var(--sans);border-left:3px solid transparent}
-.sidebar nav a .n{font:400 11px var(--mono);color:var(--muted);width:18px}
-.sidebar nav a.active{border-left-color:var(--red);background:rgba(200,16,46,.05)}
+.sidebar nav a{display:flex;gap:14px;align-items:center;padding:9px 24px;text-decoration:none;font:400 15px var(--sans);border-left:3px solid transparent}
+.sidebar nav a .n{display:grid;place-items:center;width:22px;color:var(--ink-2)}
+.sidebar nav a .n .ic{width:20px;height:20px}
+.sidebar nav a:hover{background:rgba(26,26,26,.03)}
+.sidebar nav a.active .n{color:var(--red)}
+.sidebar nav a.active{border-left-color:var(--red);background:rgba(200,16,46,.06);font-weight:500}
 .sidebar .foot{margin-top:auto;padding:16px 24px;font:400 11px var(--mono);color:var(--muted)}
 .main{flex:1;min-width:0}
 .page{max-width:var(--col);margin:0 auto;padding:48px 28px 120px}
@@ -51,16 +54,16 @@ h1,h2,h3{margin:0;font-weight:300}
   .page{padding:26px 20px calc(110px + var(--safe-b))}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe-b))}
   .tabbar a{flex:1;text-align:center;text-decoration:none;padding:6px 0 4px;font:500 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .tabbar a .ic{display:block;font:400 18px/1 var(--mono);margin-bottom:4px}
+  .tabbar a .ic{display:block;width:22px;height:22px;margin:0 auto 4px}
   .tabbar a.active{color:var(--red)}
   body{font-size:17px}
 }
 
 /* Tipografía de página */
 .kicker{font:500 11px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
-.h-display{font:300 44px/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 14px}
+.h-display{font:400 44px/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 14px}
 .h-display i{font-style:italic}
-.h-section{font:300 28px/1.15 var(--serif);margin:42px 0 12px}
+.h-section{font:500 28px/1.15 var(--serif);letter-spacing:-.005em;margin:42px 0 12px}
 .h-section i{font-style:italic}
 .h-small{font:600 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:28px 0 8px}
 .lede{font:300 20px/1.5 var(--sans);color:var(--ink-2);margin:0 0 20px}
@@ -119,14 +122,15 @@ h1,h2,h3{margin:0;font-weight:300}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font:500 13px var(--mono);color:var(--red)}
 
 /* Diagrama */
-.diagram{position:relative;background:#fff;border:1px solid var(--line);padding:10px;margin:16px 0 18px}
+.diagram{position:relative;background:#fff;border:1.5px solid var(--ink);padding:14px 14px 12px;margin:18px 0 22px;box-shadow:6px 6px 0 var(--ink)}
 .diagram svg{width:100%;height:auto;display:block}
 .diagram [id^="ctl-"]{cursor:pointer}
-.diagram [id^="ctl-"]:hover *{stroke:var(--orange)}
-.diagram .hl *{stroke:var(--red)!important;stroke-width:3!important}
+.diagram [id^="ctl-"]:hover :is(circle,rect,path,ellipse){stroke:var(--orange)}
+.diagram .hl :is(circle,rect,path,ellipse){stroke:var(--red)!important;stroke-width:3.4!important}
+.diagram .hl text{fill:var(--red)!important}
 .diagram .hl{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55}}
-.diagram .cap{font:400 11px var(--mono);color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+.diagram .cap{font:italic 300 14px var(--serif);color:var(--muted);margin-top:6px;display:flex;justify-content:flex-end}
 .ctl-card{margin-top:10px;border-left:3px solid var(--red);padding:8px 12px;background:var(--paper);font-size:15px}
 .ctl-card b{display:block;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
 
@@ -170,12 +174,15 @@ details.more summary::-webkit-details-marker{display:none}
 .q .why{font-size:15px;color:var(--ink-2);border-left:3px solid var(--yellow);padding-left:10px}
 
 /* Insignia */
-.badge{width:180px;height:180px;border-radius:50%;margin:10px auto 18px;position:relative;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);overflow:hidden}
-.badge::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 58%,var(--red) 58% 68%,var(--orange) 68% 78%,var(--yellow) 78% 88%,transparent 88%)}
-.badge .g{position:relative;font:300 64px/1 var(--serif);margin-top:-20px}
-.badge.sm{width:54px;height:54px;border-width:1.5px}
-.badge.sm .g{font-size:20px;margin-top:-6px}
-.badge.off{opacity:.25;filter:grayscale(1)}
+.badge{width:180px;height:180px;border-radius:50%;margin:10px auto 18px;padding:7px;border:2px solid var(--ink);background:var(--paper)}
+.badge .disc{width:100%;height:100%;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4.5px var(--paper)}
+.badge .g{width:44%;height:44%}
+.badge .g.t{width:auto;height:auto;font:400 56px/1 var(--serif)}
+.badge.sm{width:56px;height:56px;padding:3px;border-width:1.5px;margin:0}
+.badge.sm .disc{box-shadow:none}
+.badge.sm .g.t{font-size:18px}
+.badge.off{border-style:dashed;border-color:var(--muted);background:transparent}
+.badge.off .disc{background:transparent;color:var(--muted);box-shadow:none}
 .badges{display:flex;gap:10px;flex-wrap:wrap}
 
 /* Bienvenida */

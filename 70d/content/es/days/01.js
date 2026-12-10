@@ -96,5 +96,5 @@ La primera vez lleva unos minutos; después es tocar y listo. La app pasa el JPG
     { q: '¿Dónde va la mano izquierda?', options: ['En la empuñadura', 'Abajo del lente, sosteniendo el peso', 'Arriba de la cámara'], answer: 1, why: 'La palma abajo del lente sostiene el peso y gira el zoom: la cámara queda mucho más firme.' },
     { q: '¿Para qué dejamos la calidad en RAW + JPG grande?', options: ['Para que entren más fotos', 'Para que salgan más rápido', 'Para poder imprimir en grande con la mejor calidad'], answer: 2, why: 'El JPG es para mirar y compartir; el RAW es el "negativo" con toda la información, ideal para los cuadros del final.' },
   ],
-  badge: { name: 'Primer clic', glyph: 'I' },
+  badge: { name: 'Primer clic', glyph: 'I', icon: 'shutter' },
 };

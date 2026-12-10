@@ -82,5 +82,5 @@ Si la cámara no enfoca y no hace bip, estás demasiado cerca: echate un poquito
     { q: 'En Av, ¿con qué dial cambiás la apertura?', options: ['El dial grande de atrás', 'El dial principal, detrás del disparador', 'El anillo del zoom'], answer: 1, why: 'En Av el dial principal mueve la apertura; el de atrás sigue siendo la compensación.' },
     { q: 'Además de la apertura, ¿qué ayuda a desenfocar el fondo?', options: ['Usar 18 mm y alejarme', 'Usar 135 mm, acercarme y alejar el fondo', 'Subir el ISO'], answer: 1, why: 'Zoom largo, sujeto cerca y fondo lejos multiplican el desenfoque.' },
   ],
-  badge: { name: 'Fondo de acuarela', glyph: 'f' },
+  badge: { name: 'Fondo de acuarela', glyph: 'f', icon: 'aperture' },
 };

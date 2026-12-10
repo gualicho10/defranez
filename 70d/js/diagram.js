@@ -1,12 +1,10 @@
 // Diagrama B&N interactivo: inyecta el SVG, resalta controles y explica al tocar.
 import controls from '../content/es/controls.js';
 const cache = new Map();
-const LABEL = { top: 'Arriba', back: 'Atrás', front: 'Adelante', lens: 'El lente' };
 
 export async function renderDiagram(root, { view, highlight = [] }) {
   const box = document.createElement('figure'); box.className = 'diagram';
-  box.innerHTML = '<div class="svg"></div><figcaption class="cap"><span></span><span>tocá un botón</span></figcaption><div class="ctl-card" hidden></div>';
-  box.querySelector('.cap span').textContent = LABEL[view] || '';
+  box.innerHTML = '<div class="svg"></div><figcaption class="cap"><span>Tocá un botón para ver qué hace</span></figcaption><div class="ctl-card" hidden></div>';
   root.appendChild(box);
   if (!cache.has(view)) cache.set(view, fetch(new URL(`../assets/svg/${view}.svg`, import.meta.url)).then(r => r.text()));
   box.querySelector('.svg').innerHTML = await cache.get(view);

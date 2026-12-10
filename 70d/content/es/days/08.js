@@ -80,5 +80,5 @@ Trucos: exhalá y disparar al final del aire, apoyate en un árbol o una pared, 
     { q: '¿Qué es peor: una foto con granito o una movida?', options: ['Con granito', 'Movida', 'Son iguales'], answer: 1, why: 'El granito se tolera; una foto movida no tiene arreglo. Ante la duda, subí el ISO.' },
     { q: 'Para que el atardecer conserve sus colores:', options: ['WB en AWB y +1', 'WB Luz de día y −2/3', 'Flash'], answer: 1, why: 'Luz de día no neutraliza el naranja y −2/3 satura el cielo.' },
   ],
-  badge: { name: 'Hora dorada', glyph: '☾' },
+  badge: { name: 'Hora dorada', glyph: '☾', icon: 'golden' },
 };

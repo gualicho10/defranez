@@ -1,22 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="EOS 70D vista trasera">
-<style>.b{fill:#fff;stroke:#1a1a1a;stroke-width:1.5}.f{fill:none;stroke:#1a1a1a;stroke-width:1.2}.d{fill:#1a1a1a}.t{font:600 10px 'DM Mono',monospace;fill:#1a1a1a}.s{font:500 9px 'DM Mono',monospace;fill:#1a1a1a}.v{font:400 10px 'DM Mono',monospace;fill:#8a8170}</style>
-<text class="v" x="20" y="30">VISTA TRASERA · lo que ves cuando sacás</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="EOS 70D vista de atrás">
+<defs>
+  <pattern id="bk-ht" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.3" cy="2.3" r="1.25" fill="#1a1a1a"/></pattern>
+  <pattern id="bk-rib" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="2.6" height="10" fill="#1a1a1a"/></pattern>
+  <linearGradient id="bk-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#101216"/></linearGradient>
+</defs>
+<style>
+  .thin{fill:none;stroke:#1a1a1a;stroke-width:1.1}
+  .c{fill:#fff;stroke:#1a1a1a;stroke-width:1.8}
+  .lbl{font:600 9.5px Jost,sans-serif;letter-spacing:.1em;fill:#1a1a1a}
+  .sm{font-size:7.5px;letter-spacing:.04em}
+  .cap{font:italic 300 15px Fraunces,serif;fill:#8a8170}
+  .scrtxt{font:italic 300 15px Fraunces,serif;fill:#c9cdd6}
+</style>
+<text class="cap" x="28" y="36">Vista de atrás — lo que ves cuando sacás</text>
+
 <!-- cuerpo -->
-<path class="b" d="M80 120 q0 -20 20 -22 l200 -10 q20 -40 100 -40 q80 0 100 40 l200 10 q20 2 20 22 v290 q0 22 -22 22 h-596 q-22 0 -22 -22z"/>
-<path class="f" d="M640 140 q50 10 56 60 v200"/>
-<g id="ctl-viewfinder"><rect class="b" x="345" y="70" width="110" height="88" rx="16"/><rect class="b" x="370" y="92" width="60" height="44" rx="4"/></g>
-<g id="ctl-diopter"><rect class="b" x="462" y="86" width="12" height="40" rx="5"/><path class="f" d="M462 94h12M462 102h12M462 110h12M462 118h12"/></g>
-<g id="ctl-menu"><circle class="b" cx="140" cy="140" r="17"/><text class="t" x="125" y="144">MENU</text></g>
-<g id="ctl-info"><circle class="b" cx="190" cy="140" r="17"/><text class="t" x="176" y="144">INFO</text></g>
-<g id="ctl-liveview"><circle class="b" cx="520" cy="140" r="19"/><text class="s" x="506" y="137">START</text><text class="s" x="509" y="148">STOP</text><path class="f" d="M500 112 a28 28 0 0 1 40 0"/></g>
-<g id="ctl-af-on"><circle class="b" cx="595" cy="132" r="13"/><text class="s" x="580" y="110">AF-ON</text></g>
-<g id="ctl-ae-lock"><circle class="b" cx="642" cy="132" r="13"/><text class="t" x="638" y="110">★</text></g>
-<g id="ctl-af-point"><circle class="b" cx="688" cy="132" r="13"/><rect class="f" x="682" y="104" width="12" height="9"/></g>
-<g id="ctl-screen"><rect class="b" x="130" y="190" width="330" height="220" rx="6"/><rect class="f" x="146" y="204" width="298" height="192"/><text class="v" x="232" y="305">pantalla táctil 3"</text></g>
-<g id="ctl-q"><rect class="b" x="490" y="196" width="34" height="30" rx="6"/><text class="t" x="503" y="215">Q</text></g>
-<g id="ctl-play"><rect class="b" x="490" y="240" width="34" height="30" rx="6"/><path class="d" d="M502 247 l12 8 l-12 8z"/></g>
-<g id="ctl-quick-dial"><circle class="b" cx="600" cy="320" r="62"/><circle class="f" cx="600" cy="320" r="50"/><path class="d" d="M600 266 l5 7h-10zM600 374 l5 -7h-10zM546 320 l7 5v-10zM654 320 l-7 5v-10z"/></g>
-<g id="ctl-set"><circle class="b" cx="600" cy="320" r="24"/><text class="t" x="591" y="324">SET</text></g>
-<g id="ctl-erase"><rect class="b" x="490" y="388" width="34" height="30" rx="6"/><path class="f" d="M500 396h14M502 396v16h10v-16M505 393h4"/></g>
-<g id="ctl-multi-lock"><rect class="b" x="580" y="400" width="54" height="16" rx="8"/><rect class="d" x="584" y="403" width="16" height="10" rx="5"/><text class="s" x="590" y="430">LOCK</text></g>
+<path d="M70 128 q0 -24 24 -26 l196 -12 q22 -42 110 -42 q88 0 110 42 l196 12 q24 2 24 26 v278 q0 26 -26 26 h-608 q-26 0 -26 -26z" fill="url(#bk-ht)" stroke="#1a1a1a" stroke-width="2.4"/>
+<!-- empuñadura (apoyo del pulgar) -->
+<path d="M648 150 q56 8 62 62 v190" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M92 118 q100 -10 200 -14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+
+<g id="ctl-viewfinder">
+  <rect class="c" x="340" y="64" width="120" height="92" rx="20"/>
+  <rect x="364" y="86" width="72" height="48" rx="6" fill="#1a1a1a"/>
+  <path d="M372 94 l20 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</g>
+<g id="ctl-diopter"><rect class="c" x="468" y="84" width="14" height="44" rx="6"/><path class="thin" d="M468 93h14M468 101h14M468 109h14M468 117h14"/></g>
+
+<g id="ctl-menu"><circle class="c" cx="132" cy="140" r="18"/><text class="lbl sm" x="132" y="143" text-anchor="middle">MENU</text></g>
+<g id="ctl-info"><circle class="c" cx="182" cy="140" r="18"/><text class="lbl sm" x="182" y="143" text-anchor="middle">INFO</text></g>
+
+<g id="ctl-liveview"><circle class="c" cx="530" cy="142" r="20"/><text class="lbl sm" x="530" y="140" text-anchor="middle">START</text><text class="lbl sm" x="530" y="150" text-anchor="middle">STOP</text><path d="M508 114 a30 30 0 0 1 44 0" fill="none" stroke="#1a1a1a" stroke-width="2"/></g>
+<g id="ctl-af-on"><circle class="c" cx="600" cy="134" r="14"/><text class="lbl sm" x="600" y="112" text-anchor="middle">AF-ON</text></g>
+<g id="ctl-ae-lock"><circle class="c" cx="644" cy="134" r="14"/><path d="M644 102 l3 6 l6.5 .8 l-4.8 4.4 l1.3 6.4 l-6 -3.2 l-6 3.2 l1.3 -6.4 l-4.8 -4.4 l6.5 -.8z" fill="#1a1a1a"/></g>
+<g id="ctl-af-point"><circle class="c" cx="688" cy="134" r="14"/><rect x="681" y="103" width="14" height="10" fill="none" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="688" cy="108" r="1.6" fill="#1a1a1a"/></g>
+
+<!-- pantalla -->
+<g id="ctl-screen">
+  <rect class="c" x="120" y="188" width="346" height="226" rx="8"/>
+  <rect x="134" y="200" width="318" height="202" rx="3" fill="url(#bk-scr)"/>
+  <path d="M134 200 h140 l-90 202 h-50z" fill="#fff" opacity=".06"/>
+  <path d="M240 330 l40 -46 l30 30 l22 -20 l50 56z" fill="#3b4150"/>
+  <circle cx="370" cy="250" r="12" fill="#e8a33d" opacity=".8"/>
+  <text class="scrtxt" x="293" y="384" text-anchor="middle">pantalla táctil, se da vuelta</text>
+</g>
+
+<g id="ctl-q"><rect class="c" x="494" y="196" width="36" height="30" rx="7"/><text class="lbl" x="512" y="215" text-anchor="middle">Q</text></g>
+<g id="ctl-play"><rect class="c" x="494" y="240" width="36" height="30" rx="7"/><path d="M506 247 l13 8 l-13 8z" fill="#1a1a1a"/></g>
+<g id="ctl-erase"><rect class="c" x="494" y="384" width="36" height="30" rx="7"/><path class="thin" d="M504 392h16M506 392v16h12v-16M509 389h6" stroke-width="1.6"/></g>
+
+<g id="ctl-quick-dial">
+  <circle cx="606" cy="316" r="66" fill="url(#bk-rib)" stroke="#1a1a1a" stroke-width="2"/>
+  <circle class="c" cx="606" cy="316" r="52"/>
+  <path d="M606 270 l6 8h-12zM606 362 l6 -8h-12zM560 316 l8 6v-12zM652 316 l-8 6v-12z" fill="#1a1a1a"/>
+</g>
+<g id="ctl-set"><circle cx="606" cy="316" r="25" fill="#1a1a1a"/><text class="lbl" x="606" y="320" text-anchor="middle" fill="#fff" style="fill:#fff">SET</text></g>
+<g id="ctl-multi-lock"><rect class="c" x="580" y="396" width="56" height="18" rx="9"/><circle cx="592" cy="405" r="6" fill="#1a1a1a"/><text class="lbl sm" x="608" y="426" text-anchor="middle">LOCK</text></g>
 </svg>

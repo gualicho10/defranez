@@ -76,5 +76,5 @@ Mové el punto de enfoque hasta que caiga sobre un ojo (con el botón de selecci
     { q: '¿Qué es la "sombra abierta"?', options: ['Una sombra donde el sujeto mira hacia el cielo abierto', 'Fotografiar de noche', 'Usar flash a la sombra'], answer: 0, why: 'A la sombra, pero de cara a la claridad: luz suave con brillo en los ojos.' },
     { q: 'Hay un poste que "sale" de la cabeza del sobrino. ¿Qué hacés?', options: ['Nada, se arregla después', 'Me muevo un paso al costado o cambio de altura', 'Subo el ISO'], answer: 1, why: 'Un paso o un cambio de altura limpia el fondo. Siempre mirá detrás antes de disparar.' },
   ],
-  badge: { name: 'Retratista', glyph: '◐' },
+  badge: { name: 'Retratista', glyph: '◐', icon: 'portrait' },
 };

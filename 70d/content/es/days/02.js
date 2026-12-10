@@ -88,5 +88,5 @@ Arrodillate, sentate en el piso, apoyá un codo en la rodilla. Más bajo todaví
     { q: 'En un paisaje con un cielo espectacular, ¿dónde ponés el horizonte?', options: ['Justo en el medio', 'En el tercio de abajo', 'En el tercio de arriba'], answer: 1, why: 'Si el cielo es la estrella, dale dos tercios del cuadro: horizonte abajo.' },
     { q: '¿Desde qué altura conviene fotografiar a un chico?', options: ['Desde arriba, parado', 'A la altura de sus ojos', 'Da igual'], answer: 1, why: 'A su altura la foto entra en su mundo; desde arriba lo achica.' },
   ],
-  badge: { name: 'Ojo atento', glyph: 'II' },
+  badge: { name: 'Ojo atento', glyph: 'II', icon: 'focus' },
 };

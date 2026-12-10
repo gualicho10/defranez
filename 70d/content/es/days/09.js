@@ -72,5 +72,5 @@ Un filtro **polarizador de 67 mm** (la rosca de tu lente) oscurece el cielo y sa
     { q: '¿Dónde enfocás para que salga nítido de adelante a atrás?', options: ['En el horizonte', 'A un tercio de la escena', 'En el cielo'], answer: 1, why: 'Enfocar a un tercio reparte la zona nítida entre el primer plano y el fondo.' },
     { q: '¿Cuándo va el horizonte en el medio?', options: ['Nunca', 'En reflejos simétricos', 'Siempre'], answer: 1, why: 'Con un reflejo perfecto, la simetría manda: horizonte al medio.' },
   ],
-  badge: { name: 'Gran angular', glyph: '△' },
+  badge: { name: 'Gran angular', glyph: '△', icon: 'wide' },
 };

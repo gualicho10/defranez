@@ -81,5 +81,5 @@ Probá 1/15, 1/8 y 1/4. Si hay mucho sol, la cámara no va a poder bajar tanto: 
     { q: '¿Para qué sirve AI SERVO?', options: ['Para que la cámara siga enfocando algo que se mueve', 'Para sacar fotos de noche', 'Para que el flash no salte'], answer: 0, why: 'AI SERVO persigue al sujeto mientras mantenés el disparador a la mitad.' },
     { q: 'Querés el agua sedosa pero sale todo movido. ¿Qué falta?', options: ['Más ISO', 'Apoyar la cámara en algo firme', 'Zoom largo'], answer: 1, why: 'Con velocidades lentas la cámara tiene que estar quieta: apoyala y usá el temporizador de 2 segundos.' },
   ],
-  badge: { name: 'Tiempo atrapado', glyph: '⅟' },
+  badge: { name: 'Tiempo atrapado', glyph: '⅟', icon: 'time' },
 };

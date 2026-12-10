@@ -1,26 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="EOS 70D vista superior">
-<style>.b{fill:#fff;stroke:#1a1a1a;stroke-width:1.5}.f{fill:none;stroke:#1a1a1a;stroke-width:1.2}.d{fill:#1a1a1a}.t{font:500 11px 'DM Mono',monospace;fill:#1a1a1a}.s{font:500 9px 'DM Mono',monospace;fill:#1a1a1a}.v{font:400 10px 'DM Mono',monospace;fill:#8a8170}</style>
-<text class="v" x="20" y="30">VISTA SUPERIOR · el lente apunta hacia abajo</text>
-<!-- lente -->
-<path class="b" d="M318 330 h164 v40 h6 v100 h-176 v-100 h6z"/>
-<path class="f" d="M318 380 h164 M318 400 h164 M318 440 h164"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="EOS 70D vista de arriba">
+<defs>
+  <pattern id="top-ht" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.3" cy="2.3" r="1.25" fill="#1a1a1a"/></pattern>
+  <pattern id="top-ht2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.3" cy="2.3" r="0.7" fill="#1a1a1a"/></pattern>
+  <pattern id="top-rib" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="2.6" height="10" fill="#1a1a1a"/></pattern>
+</defs>
+<style>
+  .ink{fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .thin{fill:none;stroke:#1a1a1a;stroke-width:1.1}
+  .c{fill:#fff;stroke:#1a1a1a;stroke-width:1.8}
+  .w{fill:#fff}
+  .lbl{font:600 9.5px Jost,sans-serif;letter-spacing:.14em;fill:#1a1a1a}
+  .lcdtxt{font:500 15px 'DM Mono',monospace;fill:#1d2414}
+  .lcdsm{font:500 9px 'DM Mono',monospace;fill:#1d2414}
+  .sm{font-size:8px;letter-spacing:.06em}
+  .cap{font:italic 300 15px Fraunces,serif;fill:#8a8170}
+</style>
+<text class="cap" x="28" y="36">Vista de arriba — el lente apunta hacia vos</text>
+
+<!-- lente (hacia abajo) -->
+<g>
+  <rect x="308" y="318" width="184" height="34" fill="url(#top-ht)" stroke="#1a1a1a" stroke-width="2"/>
+  <rect x="300" y="352" width="200" height="66" fill="url(#top-rib)" stroke="#1a1a1a" stroke-width="2"/>
+  <rect x="304" y="418" width="192" height="22" class="c"/>
+  <rect x="296" y="440" width="208" height="34" rx="3" fill="url(#top-ht)" stroke="#1a1a1a" stroke-width="2"/>
+  <path class="thin" d="M296 457 h208"/>
+</g>
+
 <!-- cuerpo -->
-<path class="b" d="M120 205 q0 -20 20 -24 l120 -18 q40 -40 140 -40 q100 0 140 40 l120 18 q20 4 20 24 v120 q0 18 -20 18 h-520 q-20 0 -20 -18z"/>
-<!-- prisma -->
-<path class="f" d="M300 175 q100 -36 200 0 v150 h-200z"/>
-<g id="ctl-hotshoe"><rect class="b" x="355" y="190" width="90" height="70" rx="3"/><rect class="f" x="370" y="203" width="60" height="44"/><circle class="d" cx="400" cy="225" r="5"/><circle class="d" cx="388" cy="238" r="2"/><circle class="d" cx="412" cy="238" r="2"/></g>
-<!-- izquierda: dial de modos + encendido -->
-<g id="ctl-mode-dial"><circle class="b" cx="200" cy="245" r="56"/><circle class="b" cx="200" cy="245" r="16"/><circle class="d" cx="200" cy="245" r="5"/>
-<text class="s" x="192" y="205">M</text><text class="s" x="225" y="218">Av</text><text class="s" x="240" y="250">Tv</text><text class="s" x="225" y="282">P</text><text class="s" x="190" y="292">A+</text><text class="s" x="158" y="275">SCN</text><text class="s" x="155" y="235">C</text><text class="s" x="165" y="213">B</text></g>
-<g id="ctl-power"><rect class="b" x="150" y="308" width="104" height="22" rx="11"/><rect class="d" x="200" y="312" width="22" height="14" rx="7"/><text class="s" x="134" y="350">OFF</text><text class="s" x="190" y="350">ON</text><text class="s" x="236" y="350">▶︎■</text></g>
-<!-- derecha -->
-<g id="ctl-af"><circle class="b" cx="512" cy="204" r="9"/><text class="s" x="504" y="186">AF</text></g>
-<g id="ctl-drive"><circle class="b" cx="545" cy="204" r="9"/><text class="s" x="529" y="186">DRIVE</text></g>
-<g id="ctl-iso"><circle class="b" cx="578" cy="204" r="9"/><text class="s" x="569" y="186">ISO</text></g>
-<g id="ctl-metering"><circle class="b" cx="611" cy="204" r="9"/><circle class="f" cx="611" cy="204" r="3"/></g>
-<g id="ctl-lcd-light"><circle class="b" cx="644" cy="204" r="9"/><text class="s" x="639" y="186">☀</text></g>
-<g id="ctl-lcd-top"><rect class="b" x="500" y="226" width="160" height="84" rx="4"/><rect class="f" x="510" y="236" width="140" height="64"/><text class="t" x="520" y="262">5.6  250</text><text class="s" x="520" y="286">ISO 100  [ 999 ]</text></g>
-<g id="ctl-main-dial"><rect class="b" x="560" y="318" width="70" height="16" rx="8"/><path class="f" d="M568 318v16M578 318v16M588 318v16M598 318v16M608 318v16M618 318v16"/></g>
-<g id="ctl-af-area"><rect class="b" x="640" y="316" width="22" height="18" rx="4"/></g>
-<g id="ctl-shutter"><circle class="b" cx="690" cy="300" r="20"/><circle class="b" cx="690" cy="300" r="12"/></g>
+<path d="M96 200 q0 -26 26 -30 l150 -16 q22 -44 128 -44 q106 0 128 44 l150 16 q26 4 26 30 v108 q0 26 -26 26 h-556 q-26 0 -26 -26z" fill="url(#top-ht)" stroke="#1a1a1a" stroke-width="2.4"/>
+<!-- empuñadura que sobresale -->
+<path d="M560 334 h112 q30 0 30 -26 v-40 q34 6 34 40 q0 48 -46 56 h-118z" fill="url(#top-ht)" stroke="#1a1a1a" stroke-width="2.4"/>
+<!-- brillo superior -->
+<path d="M120 190 q200 -26 280 -26 q80 0 280 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+
+<!-- prisma + zapata -->
+<g id="ctl-hotshoe">
+  <path class="c" d="M330 168 q70 -30 140 0 v84 h-140z"/>
+  <rect class="c" x="352" y="186" width="96" height="52" rx="4"/>
+  <path class="thin" d="M364 198 h72 M364 226 h72"/>
+  <circle cx="400" cy="212" r="5" fill="#1a1a1a"/><circle cx="386" cy="212" r="2" fill="#1a1a1a"/><circle cx="414" cy="212" r="2" fill="#1a1a1a"/>
+</g>
+
+<!-- dial de modos -->
+<g id="ctl-mode-dial">
+  <circle class="c" cx="200" cy="238" r="58"/>
+  <circle cx="200" cy="238" r="58" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-dasharray="2 4" opacity=".55"/>
+  <circle class="thin" cx="200" cy="238" r="44"/>
+  <circle cx="200" cy="238" r="15" fill="#1a1a1a"/><circle cx="200" cy="238" r="7" class="w"/>
+  <g class="lbl" text-anchor="middle">
+    <text x="200" y="208">A+</text><text x="226" y="216">P</text><text x="236" y="242">Tv</text><text x="226" y="268">Av</text>
+    <text x="200" y="278">M</text><text x="172" y="268">B</text><text x="164" y="242">C</text><text x="172" y="216">SCN</text>
+  </g>
+  <path d="M200 166 l-7 -11 h14z" fill="#1a1a1a"/>
+</g>
+
+<!-- encendido -->
+<g id="ctl-power">
+  <rect class="c" x="140" y="306" width="120" height="22" rx="11"/>
+  <circle cx="226" cy="317" r="8" fill="#1a1a1a"/>
+  <g class="lbl" text-anchor="middle"><text x="158" y="352">OFF</text><text x="200" y="352">ON</text><text x="240" y="352">VIDEO</text></g>
+</g>
+
+<!-- fila de botones -->
+<g id="ctl-af"><circle class="c" cx="500" cy="188" r="12"/><text class="lbl sm" x="500" y="168" text-anchor="middle">AF</text></g>
+<g id="ctl-drive"><circle class="c" cx="542" cy="188" r="12"/><text class="lbl sm" x="542" y="168" text-anchor="middle">DRIVE</text></g>
+<g id="ctl-iso"><circle class="c" cx="584" cy="188" r="12"/><text class="lbl sm" x="584" y="168" text-anchor="middle">ISO</text></g>
+<g id="ctl-metering"><circle class="c" cx="622" cy="188" r="12"/><path class="thin" d="M615 188 h14 M622 181 v14"/></g>
+<g id="ctl-lcd-light"><circle class="c" cx="656" cy="188" r="10"/><path d="M656 183 v10 M651 188 h10 M652.5 184.5 l7 7 M659.5 184.5 l-7 7" stroke="#1a1a1a" stroke-width="1.2"/></g>
+
+<!-- pantalla superior -->
+<g id="ctl-lcd-top">
+  <rect x="500" y="212" width="174" height="80" rx="6" fill="#1a1a1a"/>
+  <rect x="508" y="220" width="158" height="64" rx="3" fill="#b9c4a0"/>
+  <text class="lcdtxt" x="518" y="246">F5.6  1/250</text>
+  <text class="lcdsm" x="518" y="272">ISO 100   [ 999 ]</text>
+</g>
+
+<!-- dial principal + disparador -->
+<g id="ctl-main-dial"><rect class="c" x="612" y="306" width="74" height="20" rx="6"/><path class="thin" d="M622 306 v20 M634 306 v20 M646 306 v20 M658 306 v20 M670 306 v20"/></g>
+<g id="ctl-af-area"><rect class="c" x="582" y="304" width="22" height="22" rx="4"/></g>
+<g id="ctl-shutter"><circle class="c" cx="716" cy="300" r="22"/><circle cx="716" cy="300" r="14" fill="#1a1a1a"/><circle cx="711" cy="295" r="4" class="w" opacity=".7"/></g>
 </svg>

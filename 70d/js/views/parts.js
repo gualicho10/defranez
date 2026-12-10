@@ -1,6 +1,7 @@
 // Piezas compartidas por las vistas.
 import { t } from '../i18n.js';
 import { esc } from '../md.js';
+import { icon } from '../icons.js';
 import { fmtShutter, fmtF, MODE_NAMES } from '../format.js';
 import { classifyFile, readExif } from '../exif.js';
 import { resizeImage } from '../resize.js';
@@ -34,7 +35,8 @@ export function targetLcd(target = {}) {
 }
 
 export function badge(b, { small = false, off = false } = {}) {
-  return h(`<div class="badge${small ? ' sm' : ''}${off ? ' off' : ''}" title="${esc(b?.name || '')}"><span class="g">${esc(b?.glyph || '·')}</span></div>`);
+  const inner = b?.icon ? icon(b.icon, 'g') : `<span class="g t">${esc(b?.glyph || '·')}</span>`;
+  return h(`<div class="badge${small ? ' sm' : ''}${off ? ' off' : ''}" title="${esc(b?.name || '')}"><div class="disc">${inner}</div></div>`);
 }
 
 export function segs(done, total = 10) {

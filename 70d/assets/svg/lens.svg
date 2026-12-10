@@ -1,18 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Lente EF-S 18-135mm IS STM de costado">
-<style>.b{fill:#fff;stroke:#1a1a1a;stroke-width:1.5}.f{fill:none;stroke:#1a1a1a;stroke-width:1.2}.d{fill:#1a1a1a}.t{font:600 11px 'DM Mono',monospace;fill:#1a1a1a}.s{font:500 10px 'DM Mono',monospace;fill:#1a1a1a}.v{font:400 10px 'DM Mono',monospace;fill:#8a8170}</style>
-<text class="v" x="20" y="30">EL LENTE DE COSTADO · EF-S 18-135mm f/3.5-5.6 IS STM</text>
+<defs>
+  <pattern id="ln-ht" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.3" cy="2.3" r="1.25" fill="#1a1a1a"/></pattern>
+  <pattern id="ln-rib" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="3.2" height="10" fill="#1a1a1a"/></pattern>
+  <pattern id="ln-rib2" width="4" height="10" patternUnits="userSpaceOnUse"><rect width="1.6" height="10" fill="#1a1a1a"/></pattern>
+</defs>
+<style>
+  .c{fill:#fff;stroke:#1a1a1a;stroke-width:1.8}
+  .lbl{font:600 9.5px Jost,sans-serif;letter-spacing:.1em;fill:#1a1a1a}
+  .scale{font:500 12px Jost,sans-serif;letter-spacing:.04em;fill:#fff}
+  .cap{font:italic 300 15px Fraunces,serif;fill:#8a8170}
+  .side{font:italic 300 13px Fraunces,serif;fill:#8a8170}
+</style>
+<text class="cap" x="28" y="36">El lente de costado — 18-135 mm</text>
 <!-- cámara (recorte) -->
-<path class="f" d="M660 130 h120 M660 370 h120 M660 130 v240"/>
-<text class="v" x="690" y="255">cámara</text>
-<!-- barril -->
-<rect class="b" x="560" y="160" width="100" height="180"/>
-<g id="ctl-zoom-ring"><rect class="b" x="300" y="150" width="250" height="200"/>
-<path class="f" d="M310 150v200M322 150v200M334 150v200M346 150v200M358 150v200M370 150v200M382 150v200M394 150v200M406 150v200M418 150v200M430 150v200M442 150v200M454 150v200M466 150v200M478 150v200M490 150v200M502 150v200M514 150v200M526 150v200M538 150v200"/></g>
-<g id="ctl-focal-scale"><rect class="b" x="300" y="352" width="250" height="26"/><text class="s" x="306" y="370">135  85  50  35  24  18</text><path class="d" d="M560 352v26h3v-26z"/></g>
-<rect class="b" x="200" y="165" width="100" height="170"/>
-<g id="ctl-focus-ring"><rect class="b" x="110" y="158" width="90" height="184"/><path class="f" d="M118 158v184M126 158v184M134 158v184M142 158v184M150 158v184M158 158v184M166 158v184M174 158v184M182 158v184M190 158v184"/></g>
-<rect class="b" x="80" y="150" width="30" height="200"/>
-<text class="v" x="20" y="255">frente</text>
-<g id="ctl-af-mf"><rect class="b" x="580" y="186" width="60" height="22" rx="4"/><rect class="d" x="585" y="190" width="18" height="14" rx="2"/><text class="s" x="580" y="180">AF  MF</text></g>
-<g id="ctl-is-switch"><rect class="b" x="580" y="240" width="60" height="22" rx="4"/><rect class="d" x="585" y="244" width="18" height="14" rx="2"/><text class="s" x="572" y="234">STABILIZER</text><text class="s" x="580" y="276">ON  OFF</text></g>
+<path d="M684 120 h96 M684 380 h96" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="684" y="120" width="96" height="260" fill="url(#ln-ht)" opacity=".5"/>
+<path d="M684 120 v260" stroke="#1a1a1a" stroke-width="2.4"/>
+<text class="side" x="732" y="404" text-anchor="middle">cámara</text>
+<text class="side" x="70" y="404" text-anchor="middle">frente</text>
+<!-- montura -->
+<rect x="660" y="164" width="24" height="172" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<!-- cuerpo cerca de la cámara -->
+<rect x="556" y="158" width="104" height="184" fill="url(#ln-ht)" stroke="#1a1a1a" stroke-width="2.4"/>
+<g id="ctl-zoom-ring"><rect x="300" y="148" width="256" height="204" fill="url(#ln-rib)" stroke="#1a1a1a" stroke-width="2.4"/></g>
+<g id="ctl-focal-scale"><rect x="300" y="352" width="256" height="30" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/><g class="scale" text-anchor="middle"><text x="326" y="372">135</text><text x="372" y="372">85</text><text x="414" y="372">50</text><text x="456" y="372">35</text><text x="496" y="372">24</text><text x="534" y="372">18</text></g><path d="M562 352 v30" stroke="#c8102e" stroke-width="4"/></g>
+<rect x="200" y="164" width="100" height="172" fill="url(#ln-ht)" stroke="#1a1a1a" stroke-width="2.4"/>
+<g id="ctl-focus-ring"><rect x="112" y="156" width="88" height="188" fill="url(#ln-rib2)" stroke="#1a1a1a" stroke-width="2.4"/></g>
+<rect x="76" y="146" width="36" height="208" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M80 150 v200" stroke="#c8102e" stroke-width="3"/>
+<path d="M210 176 h80" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M566 170 h84" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<g id="ctl-af-mf"><rect class="c" x="578" y="184" width="62" height="24" rx="5"/><rect x="583" y="189" width="22" height="14" rx="3" fill="#1a1a1a"/><text class="lbl" x="609" y="176" text-anchor="middle">AF · MF</text></g>
+<g id="ctl-is-switch"><rect class="c" x="578" y="250" width="62" height="24" rx="5"/><rect x="583" y="255" width="22" height="14" rx="3" fill="#1a1a1a"/><text class="lbl" x="609" y="242" text-anchor="middle">ESTABILIZADOR</text><text class="lbl" x="609" y="290" text-anchor="middle">ON · OFF</text></g>
 </svg>
