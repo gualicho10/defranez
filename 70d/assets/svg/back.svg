@@ -7,12 +7,12 @@
 <style>
   .thin{fill:none;stroke:#1a1a1a;stroke-width:1.1}
   .c{fill:#fff;stroke:#1a1a1a;stroke-width:1.8}
-  .lbl{font:600 9.5px Jost,sans-serif;letter-spacing:.1em;fill:#1a1a1a}
-  .sm{font-size:7.5px;letter-spacing:.04em}
-  .cap{font:italic 300 15px Fraunces,serif;fill:#8a8170}
+  .lbl{font:600 12px Jost,sans-serif;letter-spacing:.1em;fill:#1a1a1a}
+  .sm{font-size:9px;letter-spacing:.02em}
+  .cap{font:italic 300 21px Fraunces,serif;fill:#8a8170}
   .scrtxt{font:italic 300 15px Fraunces,serif;fill:#c9cdd6}
 </style>
-<text class="cap" x="28" y="36">Vista de atrás — lo que ves cuando sacás</text>
+<text class="cap" x="28" y="40">Vista de atrás — lo que ves cuando sacás</text>
 
 <!-- cuerpo -->
 <path d="M70 128 q0 -24 24 -26 l196 -12 q22 -42 110 -42 q88 0 110 42 l196 12 q24 2 24 26 v278 q0 26 -26 26 h-608 q-26 0 -26 -26z" fill="url(#bk-ht)" stroke="#1a1a1a" stroke-width="2.4"/>

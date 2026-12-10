@@ -6,12 +6,12 @@
 </defs>
 <style>
   .c{fill:#fff;stroke:#1a1a1a;stroke-width:1.8}
-  .lbl{font:600 9.5px Jost,sans-serif;letter-spacing:.1em;fill:#1a1a1a}
+  .lbl{font:600 12px Jost,sans-serif;letter-spacing:.1em;fill:#1a1a1a}
   .scale{font:500 12px Jost,sans-serif;letter-spacing:.04em;fill:#fff}
-  .cap{font:italic 300 15px Fraunces,serif;fill:#8a8170}
-  .side{font:italic 300 13px Fraunces,serif;fill:#8a8170}
+  .cap{font:italic 300 21px Fraunces,serif;fill:#8a8170}
+  .side{font:italic 300 17px Fraunces,serif;fill:#8a8170}
 </style>
-<text class="cap" x="28" y="36">El lente de costado — 18-135 mm</text>
+<text class="cap" x="28" y="40">El lente de costado — 18-135 mm</text>
 <!-- cámara (recorte) -->
 <path d="M684 120 h96 M684 380 h96" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="684" y="120" width="96" height="260" fill="url(#ln-ht)" opacity=".5"/>

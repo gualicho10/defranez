@@ -9,13 +9,13 @@
   .thin{fill:none;stroke:#1a1a1a;stroke-width:1.1}
   .c{fill:#fff;stroke:#1a1a1a;stroke-width:1.8}
   .w{fill:#fff}
-  .lbl{font:600 9.5px Jost,sans-serif;letter-spacing:.14em;fill:#1a1a1a}
+  .lbl{font:600 12px Jost,sans-serif;letter-spacing:.14em;fill:#1a1a1a}
   .lcdtxt{font:500 15px 'DM Mono',monospace;fill:#1d2414}
   .lcdsm{font:500 9px 'DM Mono',monospace;fill:#1d2414}
-  .sm{font-size:8px;letter-spacing:.06em}
-  .cap{font:italic 300 15px Fraunces,serif;fill:#8a8170}
+  .sm{font-size:10px;letter-spacing:.04em}
+  .cap{font:italic 300 21px Fraunces,serif;fill:#8a8170}
 </style>
-<text class="cap" x="28" y="36">Vista de arriba — el lente apunta hacia vos</text>
+<text class="cap" x="28" y="40">Vista de arriba — el lente apunta hacia vos</text>
 
 <!-- lente (hacia abajo) -->
 <g>

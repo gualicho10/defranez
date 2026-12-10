@@ -184,7 +184,7 @@ export async function settings(root, params, ctx) {
   for (const d of ctx.content.days) {
     const b = badge(d.badge, { small: true, off: !ctx.progress.days?.[d.n]?.completedAt });
     const wrap = h('<div class="center"></div>'); wrap.appendChild(b);
-    const nm = h('<div class="label"></div>'); nm.textContent = d.badge.name; wrap.appendChild(nm);
+    const nm = h('<div class="bname"></div>'); nm.textContent = d.badge.name; wrap.appendChild(nm);
     bs.appendChild(wrap);
   }
   const q = root.querySelector('.queue');

@@ -8,9 +8,9 @@
   .thin{fill:none;stroke:#1a1a1a;stroke-width:1.1}
   .c{fill:#fff;stroke:#1a1a1a;stroke-width:1.8}
   .logo{font:italic 400 22px Fraunces,serif;fill:#fff}
-  .cap{font:italic 300 15px Fraunces,serif;fill:#8a8170}
+  .cap{font:italic 300 21px Fraunces,serif;fill:#8a8170}
 </style>
-<text class="cap" x="28" y="36">Vista de frente — la cámara te mira</text>
+<text class="cap" x="28" y="40">Vista de frente — la cámara te mira</text>
 <path d="M100 152 q0 -24 24 -26 l168 -12 q24 -58 108 -58 q84 0 108 58 l168 12 q24 2 24 26 v248 q0 26 -26 26 h-548 q-26 0 -26 -26z" fill="url(#fr-ht)" stroke="#1a1a1a" stroke-width="2.4"/>
 <path d="M300 112 q100 -70 200 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
 <g id="ctl-grip"><path d="M100 172 q0 -22 24 -24 h96 q22 0 26 26 v208 q-4 44 -42 44 h-78 q-26 0 -26 -26z" fill="url(#fr-grip)" stroke="#1a1a1a" stroke-width="2.4"/></g>
