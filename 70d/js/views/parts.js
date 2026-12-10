@@ -111,17 +111,31 @@ export function feedbackCard({ exif, feedback, file, exercise }) {
   return box;
 }
 
+// Miniaturas: la más nueva primero, hasta 4; tocar amplía.
+function addThumb(box, src) {
+  const b = h('<button class="th" aria-label="Ver foto"><img alt=""></button>');
+  if (src) b.querySelector('img').src = src; else b.classList.add('empty');
+  b.addEventListener('click', () => { if (!src) return; const img = h('<img alt="" style="width:100%;display:block">'); img.src = src; modal(img); });
+  box.prepend(b);
+  const all = [...box.querySelectorAll('.th')];
+  all.forEach((x, i) => { x.hidden = i >= 4; });
+  box.querySelector('.more')?.remove();
+  if (all.length > 4) box.appendChild(h(`<span class="more">+${all.length - 4}</span>`));
+}
+
 /** Tarjeta de ejercicio o reto con subida + feedback. */
 export function exerciseCard(ctx, { item, index, day = null, isChallenge = false, onChange }) {
   const key = day || 'x';
   const st = ctx.progress.days?.[key]?.exercises?.[item.id];
   const card = h(`<article class="exercise${st?.done ? ' done' : ''}">
-    <div class="hd"><span class="n">${isChallenge ? 'R' : ''}${String(index + 1).padStart(2, '0')}</span><span class="t"></span></div>
-    <div class="bd"><div class="label">${t('day.target')}</div><div class="lcdslot mt" style="margin-top:6px"></div>
-      <p class="brief"></p><p class="tip"></p>
+    <div class="top"><div class="lead">
+      <div class="hd"><span class="n">${isChallenge ? 'R' : ''}${String(index + 1).padStart(2, '0')}</span><span class="t"></span></div>
+      <div class="bd-top"><div class="label">${t('day.target')}</div><div class="lcdslot" style="margin-top:6px"></div><p class="brief"></p></div>
+    </div><div class="thumbs"></div></div>
+    <div class="bd"><p class="tip"></p>
       <div class="upload"><label class="btn small"><input type="file" accept="image/*">${t('day.upload')}</label>
       ${isChallenge ? '' : `<button class="linkbtn nophoto">${t('day.doneNoPhoto')}</button>`}</div>
-      <div class="thumbs"></div><div class="fbslot"></div></div></article>`);
+      <div class="fbslot"></div></div></article>`);
   card.querySelector('.t').textContent = item.title;
   card.querySelector('.brief').textContent = item.brief;
   card.querySelector('.tip').textContent = item.tip;
@@ -135,11 +149,7 @@ export function exerciseCard(ctx, { item, index, day = null, isChallenge = false
     const photos = await loadPhotos(ctx);
     const known = photos.filter(p => ids.includes(p.path)).map(p => p.path);
     const urls = known.length ? await ctx.api.readUrls(ctx.token, known).catch(() => ({})) : {};
-    for (const id of ids) {
-      const src = urls[id] || ctx.pendingPreviews?.[id];
-      const img = h('<img alt="">'); if (src) img.src = src; else img.style.background = 'var(--line)';
-      thumbs.appendChild(img);
-    }
+    for (const id of ids) addThumb(thumbs, urls[id] || ctx.pendingPreviews?.[id]);
     const last = photos.filter(p => ids.includes(p.path)).pop();
     const lastFb = ctx.lastFeedback?.[item.id] || (last && { exif: last.exif, feedback: last.feedback });
     if (lastFb?.feedback && !fbslot.childElementCount) fbslot.appendChild(feedbackCard({ ...lastFb, exercise: item }));
@@ -151,7 +161,7 @@ export function exerciseCard(ctx, { item, index, day = null, isChallenge = false
     try {
       const r = await uploadPhoto(ctx, { day, exerciseId: isChallenge ? null : item.id, challengeId: isChallenge ? item.id : null, file, target: item.target });
       (ctx.lastFeedback ||= {})[item.id] = r;
-      const img = h('<img alt="">'); img.src = r.preview; thumbs.appendChild(img);
+      addThumb(thumbs, r.preview);
       fbslot.innerHTML = ''; fbslot.appendChild(feedbackCard({ ...r, exercise: item }));
       card.classList.add('done');
       onChange?.();
