@@ -3,7 +3,8 @@ import { t } from '../i18n.js';
 import { md, esc } from '../md.js';
 import { h, lcd, badge, segs, modal, qrSvg, exerciseCard } from './parts.js';
 import { renderDiagram } from '../diagram.js';
-import { isDayUnlocked, isDayComplete, markRead, answerQuiz, completeDayIfReady } from '../progress.js';
+import { isDayUnlocked, isDayComplete, markRead, answerQuiz, completeDayIfReady, rateDay } from '../progress.js';
+import { icon } from '../icons.js';
 import { PUBLIC_URL } from '../config.js';
 
 const completedCount = p => Object.values(p.days || {}).filter(d => d.completedAt).length;
@@ -120,6 +121,7 @@ export function day(root, { n, tab, section }, ctx) {
     if (!before && ctx.progress.days?.[n]?.completedAt) celebrate(ctx, d);
   };
   ({ leccion: lesson, salida: outing, quiz })[tab](body, d, ctx, checkComplete);
+  if (ctx.progress.days?.[n]?.completedAt) root.appendChild(rateCard(ctx, d));
   if (section !== undefined) setTimeout(() => document.getElementById(`s${n}-${section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 
@@ -208,9 +210,32 @@ function celebrate(ctx, d) {
   const c = h(`<div class="center"><div class="stripes thin" style="margin:-22px -22px 22px"></div><div class="kicker">${t('day.complete', { n: d.n })}</div></div>`);
   c.appendChild(badge(d.badge));
   const nm = h('<h2 class="h-section" style="margin-top:0"></h2>'); nm.textContent = d.badge.name; c.appendChild(nm);
+  c.appendChild(rateCard(ctx, d, true));
   const go = h(`<a class="btn red block" href="${d.n < 10 ? `#/dia/${d.n + 1}` : '#/expedicion'}">${d.n < 10 ? t('day.next', { n: d.n + 1 }) : t('home.expedition')}</a>`);
   c.appendChild(go);
   const m = modal(c); go.addEventListener('click', m.close);
+}
+
+// Opinión del día (le llega a Eze vía el progreso sincronizado)
+function rateCard(ctx, d, compact = false) {
+  const prev = ctx.progress.days?.[d.n]?.rating;
+  let stars = prev?.stars || 0;
+  const c = h(`<section class="rate${compact ? ' compact' : ''}"><h2 class="h-section"></h2><p class="muted"></p>
+    <div class="stars" role="radiogroup">${[1, 2, 3, 4, 5].map(i => `<button type="button" role="radio" data-v="${i}" aria-label="${t('rate.star', { n: i })}">${icon('grad')}<span>${i}</span></button>`).join('')}</div>
+    <textarea rows="3" maxlength="600"></textarea><button type="button" class="btn block send"></button></section>`);
+  c.querySelector('h2').textContent = t('rate.title');
+  c.querySelector('p').textContent = t('rate.lede');
+  const ta = c.querySelector('textarea'); ta.placeholder = t('rate.ph'); ta.value = prev?.comment || '';
+  const send = c.querySelector('.send'); send.textContent = prev ? t('rate.update') : t('rate.send');
+  const paint = () => c.querySelectorAll('.stars button').forEach(b => { const on = +b.dataset.v <= stars; b.classList.toggle('on', on); b.setAttribute('aria-checked', +b.dataset.v === stars); });
+  c.querySelectorAll('.stars button').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.v; paint(); }));
+  paint();
+  send.addEventListener('click', () => {
+    if (!stars) return ctx.toast(t('rate.pick'));
+    ctx.setProgress(p => rateDay(p, d.n, { stars, comment: ta.value }, new Date()), { render: false });
+    send.textContent = t('rate.update'); ctx.toast(t('rate.sent'));
+  });
+  return c;
 }
 
 // ── Índice ─────────────────────────────────────────────

@@ -32,6 +32,7 @@ export default {
   'day.goOut': 'Ir a la Salida', 'day.target': 'Configurá así',
   'day.upload': 'Subir foto', 'day.doneNoPhoto': 'Lo hice sin subir foto', 'day.uploading': 'Leyendo la foto…',
   'day.quizIntro': 'Tres preguntas para cerrar el día. No hay nota: es para que se te fije.',
+  'rate.title': '¿Qué tal estuvo el día?', 'rate.lede': 'Del 1 al 5. Lo que escribas le llega a Eze.', 'rate.star': '{n} de 5', 'rate.ph': 'Qué te gustó, qué costó, qué sacaste… (opcional)', 'rate.send': 'Mandar a Eze', 'rate.update': 'Actualizar', 'rate.sent': 'Guardado. Le llega a Eze en cuanto haya señal.', 'rate.pick': 'Elegí del 1 al 5 primero.',
   'day.complete': 'Día {n} completo', 'day.next': 'Seguir al día {n}', 'day.pending': 'Te falta: {what}',
   'day.pending.ex': 'marcar los ejercicios', 'day.pending.quiz': 'responder el quiz',
   'day.locked': 'Este día se abre cuando completes el anterior.',

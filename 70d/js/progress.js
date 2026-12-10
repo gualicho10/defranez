@@ -57,9 +57,18 @@ export function mergeProgress(a, b) {
     const d = { exercises: ex, quiz: { ...(y.quiz || {}), ...(x.quiz || {}) } };
     if (x.read || y.read) d.read = true;
     const c = earliest(x.completedAt, y.completedAt); if (c) d.completedAt = c;
+    const r = !x.rating ? y.rating : !y.rating ? x.rating : (x.rating.at >= y.rating.at ? x.rating : y.rating);
+    if (r) d.rating = r;
     m.days[n] = d;
   }
   return m;
+}
+
+/** Opinión del día: 1–5 y un comentario corto para Eze. */
+export function rateDay(p, n, { stars, comment = '' }, now) {
+  const q = structuredClone(p); q.days ||= {}; q.days[n] ||= {};
+  q.days[n].rating = { stars: Math.max(1, Math.min(5, Math.round(+stars || 1))), comment: String(comment).trim().slice(0, 600), at: now.toISOString() };
+  return q;
 }
 
 /** Marca completos todos los días listos (p. ej. ejercicios en un equipo y quiz en otro). */

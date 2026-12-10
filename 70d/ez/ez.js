@@ -34,7 +34,12 @@ async function main() {
   for (const d of days) {
     const st = p.days?.[d.n] || {};
     const li = el(`<li class="${st.completedAt ? 'done' : cur?.n === d.n ? 'current' : 'locked'}"><a><span class="n">${String(d.n).padStart(2, '0')}</span><span class="t"></span><span class="s">${st.completedAt ? esc(fmtDate(st.completedAt)) : ''}</span></a></li>`);
-    li.querySelector('.t').textContent = d.title; ul.appendChild(li);
+    li.querySelector('.t').textContent = d.title;
+    if (st.rating) {
+      const r = el(`<div class="rating"><span class="st">${'★'.repeat(st.rating.stars)}<i>${'★'.repeat(5 - st.rating.stars)}</i></span> <span class="muted">${esc(fmtDate(st.rating.at))}</span><p></p></div>`);
+      r.querySelector('p').textContent = st.rating.comment || ''; li.appendChild(r);
+    }
+    ul.appendChild(li);
   }
   const urls = photos.length ? await api.readUrls(token, photos.map(x => x.path)).catch(() => ({})) : {};
 
