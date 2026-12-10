@@ -32,7 +32,7 @@ export function welcome(root, params, ctx) {
     if (step === 0) {
       inner.innerHTML = `<div class="kicker">${t('welcome.kicker')}</div>
         <h1 class="h-display">${t('welcome.title')}</h1><p class="lede">${t('welcome.lede')}</p>
-        ${ctx.note ? `<div class="note"></div><div class="label">— ${t('welcome.from')}</div>` : ''}
+        ${ctx.note ? `<div class="note"></div>` : ''}
         <div class="grow"></div>${dots(0)}<button class="btn red block">${t('welcome.open')}</button>`;
       if (ctx.note) inner.querySelector('.note').textContent = ctx.note;
     } else {
