@@ -159,6 +159,8 @@ details.more summary::-webkit-details-marker{display:none}
 .upload input{display:none}
 .exercise .hint{margin:10px 0 0;font:400 14px/1.45 var(--sans);color:var(--muted)}
 .cta{margin:18px 0 22px}
+.btn.two{flex-direction:column;gap:5px;padding-top:12px;padding-bottom:12px}
+.btn.two .sub{font:400 14px/1.2 var(--sans);letter-spacing:0;text-transform:none;opacity:.9}
 
 /* Feedback */
 .fb{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}

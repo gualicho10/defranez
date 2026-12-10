@@ -15,8 +15,9 @@ const STEP_HREF = { read: '', out: '/salida', quiz: '/quiz' };
 export function nextButton(ctx, cls = 'btn red block') {
   const ns = nextStep(ctx.progress, ctx.content.days);
   if (!ns.n) return h(`<a class="${cls}" href="#/expedicion">${t('home.expedition')}</a>`);
-  const label = ns.started ? t('next.go', { n: ns.n, step: t('next.' + ns.step) }) : t('next.start');
-  return h(`<a class="${cls}" href="#/dia/${ns.n}${STEP_HREF[ns.step]}">${label}</a>`);
+  const main = ns.started ? t('next.go', { n: ns.n }) : t('next.start');
+  const sub = t('next.sub', { step: t('next.' + ns.step) });
+  return h(`<a class="${cls} two" href="#/dia/${ns.n}${STEP_HREF[ns.step]}"><span>${main}</span><span class="sub">${sub}</span></a>`);
 }
 
 // ── Bienvenida ─────────────────────────────────────────

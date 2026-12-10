@@ -31,7 +31,7 @@ export default {
   'day.learn': 'Hoy vas a aprender', 'day.more': 'Más info · videos', 'day.readDone': 'Listo, ya lo leí', 'day.readOk': 'Leído ✓ — ahora, a la Salida',
   'day.goOut': 'Ir a la Salida', 'day.target': 'Configurá así',
   'day.upload': 'Subir foto', 'day.uploadHint': 'Desde la Mac: bajá las fotos de la tarjeta (lo ves en el día 1, “Pasar las fotos a la Mac”) y elegí la .JPG.',
-  'next.start': 'Empezar el curso', 'next.go': 'Seguir: día {n}, {step}', 'next.read': 'leer la lección', 'next.out': 'salir a sacar fotos', 'next.quiz': 'hacer el quiz', 'next.where': 'Estás en el día {n}', 'next.behind': 'Te quedó pendiente el día {n}', 'day.goPending': 'Ir a lo que te falta', 'day.doneNoPhoto': 'Lo hice sin subir foto', 'day.uploading': 'Leyendo la foto…',
+  'next.start': 'Empezar el curso', 'next.go': 'Seguir con el día {n}', 'next.sub': 'Te toca {step}', 'next.read': 'leer la lección', 'next.out': 'salir a sacar fotos', 'next.quiz': 'hacer el quiz', 'next.where': 'Estás en el día {n}', 'next.behind': 'Te quedó pendiente el día {n}', 'day.goPending': 'Ir a lo que te falta', 'day.doneNoPhoto': 'Lo hice sin subir foto', 'day.uploading': 'Leyendo la foto…',
   'day.quizIntro': 'Tres preguntas para cerrar el día. No hay nota: es para que se te fije.',
   'rate.title': '¿Qué tal estuvo el día?', 'rate.lede': 'Del 1 al 5. Lo que escribas le llega a Eze.', 'rate.star': '{n} de 5', 'rate.ph': 'Qué te gustó, qué costó, qué sacaste… (opcional)', 'rate.send': 'Mandar a Eze', 'rate.update': 'Actualizar', 'rate.sent': 'Guardado. Le llega a Eze en cuanto haya señal.', 'rate.pick': 'Elegí del 1 al 5 primero.',
   'day.complete': 'Día {n} completo', 'day.next': 'Seguir al día {n}', 'day.pending': 'Te falta: {what}',
