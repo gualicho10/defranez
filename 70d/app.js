@@ -109,7 +109,12 @@ async function boot() {
 
 boot();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+  // Si ya había una versión y llega otra, recargar una vez para no mezclar archivos viejos y nuevos.
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !sessionStorage.getItem('curso70d.reloaded')) { sessionStorage.setItem('curso70d.reloaded', '1'); location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready).then(() => {
     // Precalienta: módulos de esta carga + los que se piden más tarde (EXIF, QR), para abrir sin señal.
     const later = ['https://esm.sh/exifr@7.1.3', 'https://esm.sh/qrcode-generator@1.4.4'];
     const warm = () => {
